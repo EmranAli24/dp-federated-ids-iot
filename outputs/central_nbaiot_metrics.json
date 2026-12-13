@@ -1,0 +1,16 @@
+{
+  "dataset": "nbaiot",
+  "epochs_run": 96,
+  "val": {
+    "split": "val",
+    "accuracy": 0.9090969696969697,
+    "macro_f1": 0.8788843988327389,
+    "weighted_f1": 0.8788843988327388
+  },
+  "test": {
+    "split": "test",
+    "accuracy": 0.9091151515151515,
+    "macro_f1": 0.8789525828242885,
+    "weighted_f1": 0.8789525828242885
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "accuracy": 0.909,
+  "macro_f1": 0.8788709692088049,
+  "weighted_f1": 0.8788709692088049,
+  "cohen_kappa": 0.8999,
+  "mcc": 0.9081684230557316,
+  "per_class": {
+    "benign": {
+      "precision": 0.9999332933093189,
+      "recall": 0.9993333333333333,
+      "f1": 0.9996332233003234,
+      "support": 15000
+    },
+    "gafgyt_combo": {
+      "precision": 0.9995333644423705,
+      "recall": 0.9996,
+      "f1": 0.9995666811106296,
+      "support": 15000
+    },
+    "gafgyt_junk": {
+      "precision": 0.9997999333111037,
+      "recall": 0.9994666666666666,
+      "f1": 0.9996332722120354,
+      "support": 15000
+    },
+    "gafgyt_scan": {
+      "precision": 0.9990674748551256,
+      "recall": 0.9999333333333333,
+      "f1": 0.9995002165728184,
+      "support": 15000
+    },
+    "gafgyt_tcp": {
+      "precision": 0.7692307692307693,
+      "recall": 0.0013333333333333333,
+      "f1": 0.002662052442433116,
+      "support": 15000
+    },
+    "gafgyt_udp": {
+      "precision": 0.5002001334222815,
+      "recall": 0.9997333333333334,
+      "f1": 0.6667852378835037,
+      "support": 15000
+    },
+    "mirai_ack": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 15000
+    },
+    "mirai_scan": {
+      "precision": 1.0,
+      "recall": 0.9997333333333334,
+      "f1": 0.9998666488865182,
+      "support": 15000
+    },
+    "mirai_syn": {
+      "precision": 1.0,
+      "recall": 0.9998666666666667,
+      "f1": 0.9999333288885925,
+      "support": 15000
+    },
+    "mirai_udp": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 15000
+    },
+    "mirai_udpplain": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 15000
+    }
+  }
+}

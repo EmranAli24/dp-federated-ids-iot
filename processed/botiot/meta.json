@@ -1,0 +1,41 @@
+{
+  "num_classes": 5,
+  "input_dim": 14,
+  "class_names": [
+    "DDoS",
+    "DoS",
+    "Normal",
+    "Reconnaissance",
+    "Theft"
+  ],
+  "feature_names": [
+    "seq",
+    "stddev",
+    "N_IN_Conn_P_SrcIP",
+    "min",
+    "state_number",
+    "mean",
+    "N_IN_Conn_P_DstIP",
+    "drate",
+    "srate",
+    "max",
+    "proto_icmp",
+    "proto_ipv6-icmp",
+    "proto_tcp",
+    "proto_udp"
+  ],
+  "sizes": {
+    "train_pre_split": 6601040,
+    "val": 366852,
+    "test": 366853,
+    "clients": [
+      1642214,
+      1077538,
+      1244751,
+      211090,
+      2425447
+    ]
+  },
+  "num_clients": 5,
+  "dirichlet_alpha": 0.5
+}

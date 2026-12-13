@@ -1,0 +1,90 @@
+{
+  "DATASET": "botiot",
+  "TEST_SIZE": 0.1,
+  "VAL_SIZE": 0.1,
+  "RANDOM_SEED": 42,
+  "N_MAX_PER_CLASS": 150000,
+  "USE_SMOTE": true,
+  "UNDERSAMPLE_RATIO": 0.5,
+  "SMOTE_IMBALANCE_THRESHOLD": 1.5,
+  "NUM_CLIENTS": 5,
+  "NUM_ROUNDS": 60,
+  "LOCAL_EPOCHS": 5,
+  "LOCAL_BATCH_SIZE": 256,
+  "EVAL_BATCH_SIZE": 4096,
+  "AGGREGATION": "fedprox",
+  "FEDPROX_MU": 0.01,
+  "FRACTION_FIT": 0.5,
+  "DIRICHLET_ALPHA": 0.5,
+  "VERBOSE_LOCAL": false,
+  "CENTRAL_EPOCHS": 100,
+  "CENTRAL_PATIENCE": 15,
+  "USE_AMP": true,
+  "GPU_RESIDENT_DATA": true,
+  "USE_DP": true,
+  "EPSILON": 2.0,
+  "DELTA": 1e-05,
+  "MAX_GRAD_NORM": 1.0,
+  "DP_CLIPPING": "adaptive",
+  "NOISE_MULTIPLIER": 0.5,
+  "DP_NUM_ROUNDS": 30,
+  "DP_BATCH_SIZE": 512,
+  "TARGET_QUANTILE": 0.5,
+  "CLIP_LR": 0.2,
+  "CLIP_NOISE_MULT": 0.01,
+  "SIMULATE_ATTACK": false,
+  "ATTACK_TYPE": "label_flip",
+  "MALICIOUS_FRACTION": 0.0,
+  "GRAD_SCALE_FACTOR": 10.0,
+  "FLIP_MAPPING": "attack->benign",
+  "CNN_FILTERS": 64,
+  "CNN_KERNEL_SIZE": 3,
+  "LSTM_UNITS": 128,
+  "DROPOUT_RATE": 0.3,
+  "DENSE_UNITS": 64,
+  "LEARNING_RATE": 0.001,
+  "EDA_N_MAX_PER_FILE": null,
+  "EDA_PLOT_SAMPLE": 200000,
+  "SWEEPS": {
+    "DATASET": [
+      "botiot",
+      "nbaiot"
+    ],
+    "AGGREGATION": [
+      "fedavg",
+      "fedprox"
+    ],
+    "EPSILON": [
+      0.5,
+      1.0,
+      2.0,
+      5.0,
+      10.0
+    ],
+    "NUM_CLIENTS": [
+      5,
+      10,
+      15,
+      20,
+      25
+    ],
+    "DIRICHLET_ALPHA": [
+      0.1,
+      0.5,
+      1.0
+    ],
+    "NOISE_MULTIPLIER": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "MALICIOUS_FRACTION": [
+      0.0,
+      0.1,
+      0.2,
+      0.3
+    ]
+  },
+  "ROOT": "/content/drive/MyDrive/IDS_Research"
+}

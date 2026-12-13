@@ -1,0 +1,5 @@
+dataset,dp,epsilon,attack_type,n_malicious,malicious_frac,num_rounds,local_epochs,batch_size,matched_to_botiot_grid,test_accuracy,test_macro_f1,test_weighted_f1,cohen_kappa,mcc,attack_success_rate,acc_degradation
+nbaiot,False,,none,0,0.0,15,2,512,False,0.906091,0.875831,0.875831,0.8967,0.904969,0.00024,0.0
+nbaiot,True,1.456798261928532,none,0,0.0,15,2,512,False,0.869739,0.839305,0.839305,0.856713,0.865026,0.001433,0.0
+nbaiot,False,,label_flip,1,0.2,15,2,512,False,0.614473,0.582299,0.582299,0.57592,0.617653,0.317307,0.291618
+nbaiot,True,1.5951152977553882,label_flip,1,0.2,15,2,512,False,0.65137,0.593198,0.593198,0.616507,0.634412,0.074073,0.21837

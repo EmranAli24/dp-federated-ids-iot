@@ -1,0 +1,34 @@
+Opacus 1.6.0
+
+== 1. Calibration (smallest client in every round) ==
+E5/E6 sweep BoT-IoT      T= 61950 eps*= 0.5: sigma=4.7656  eps(1e-5)=0.491  eps(1e-7)=0.623
+E5/E6 sweep BoT-IoT      T= 61950 eps*=   1: sigma=2.5586  eps(1e-5)=0.995  eps(1e-7)=1.241
+E5/E6 sweep BoT-IoT      T= 61950 eps*=   2: sigma=1.4746  eps(1e-5)=1.996  eps(1e-7)=2.451
+E5/E6 sweep BoT-IoT      T= 61950 eps*=   5: sigma=0.8588  eps(1e-5)=4.994  eps(1e-7)=6.027
+E5/E6 sweep BoT-IoT      T= 61950 eps*=  10: sigma=0.6619  eps(1e-5)=9.998  eps(1e-7)=12.044
+E5/E6 sweep N-BaIoT      T= 44550 eps*= 0.5: sigma=5.5469  eps(1e-5)=0.498  eps(1e-7)=0.631
+E5/E6 sweep N-BaIoT      T= 44550 eps*=   1: sigma=2.9883  eps(1e-5)=0.996  eps(1e-7)=1.242
+E5/E6 sweep N-BaIoT      T= 44550 eps*=   2: sigma=1.6895  eps(1e-5)=1.998  eps(1e-7)=2.453
+E5/E6 sweep N-BaIoT      T= 44550 eps*=   5: sigma=0.9424  eps(1e-5)=5.000  eps(1e-7)=6.025
+E5/E6 sweep N-BaIoT      T= 44550 eps*=  10: sigma=0.7065  eps(1e-5)=9.994  eps(1e-7)=11.978
+E7 robustness BoT-IoT    T= 61950 eps*=   2: sigma=1.4746  eps(1e-5)=1.996  eps(1e-7)=2.451
+E8 robustness N-BaIoT    T=  8910 eps*=   2: sigma=0.9692  eps(1e-5)=1.997  eps(1e-7)=2.550
+
+== 2. E7/E8 per-client epsilon, replaying the seeded client sequence of NB05/05b ==
+botiot n_mal=0 malicious=[] rounds/client=[np.int64(18), np.int64(10), np.int64(13), np.int64(9), np.int64(10)] worst=client 3: eps(1e-5)=1.039 eps(1e-7)=1.298
+botiot n_mal=1 malicious=[0] rounds/client=[np.int64(30), np.int64(11), np.int64(5), np.int64(7), np.int64(7)] worst=client 3: eps(1e-5)=0.908 eps(1e-7)=1.138
+botiot n_mal=2 malicious=[0, 3] rounds/client=[np.int64(30), np.int64(0), np.int64(0), np.int64(30), np.int64(0)] worst=client 3: eps(1e-5)=1.996 eps(1e-7)=2.451
+nbaiot n_mal=0 malicious=[] rounds/client=[np.int64(10), np.int64(2), np.int64(7), np.int64(6), np.int64(5)] worst=client 2: eps(1e-5)=1.457 eps(1e-7)=1.984
+nbaiot n_mal=1 malicious=[0] rounds/client=[np.int64(15), np.int64(6), np.int64(0), np.int64(5), np.int64(4)] worst=client 0: eps(1e-5)=1.595 eps(1e-7)=2.089
+
+== 3. What a SHARED accountant (NB04 code) reports, for comparison with the logged sweep ==
+botiot eps*= 0.5: shared-accountant eps over 20 random sequences = 0.334 .. 0.420 (median 0.381)
+botiot eps*=   1: shared-accountant eps over 20 random sequences = 0.674 .. 0.849 (median 0.771)
+botiot eps*=   2: shared-accountant eps over 20 random sequences = 1.345 .. 1.701 (median 1.542)
+botiot eps*=   5: shared-accountant eps over 20 random sequences = 3.318 .. 4.220 (median 3.816)
+botiot eps*=  10: shared-accountant eps over 20 random sequences = 6.645 .. 8.430 (median 7.627)
+nbaiot eps*= 0.5: shared-accountant eps over 20 random sequences = 0.539 .. 0.592 (median 0.563)
+nbaiot eps*=   1: shared-accountant eps over 20 random sequences = 1.080 .. 1.187 (median 1.127)
+nbaiot eps*=   2: shared-accountant eps over 20 random sequences = 2.166 .. 2.384 (median 2.262)
+nbaiot eps*=   5: shared-accountant eps over 20 random sequences = 5.403 .. 5.978 (median 5.657)
+nbaiot eps*=  10: shared-accountant eps over 20 random sequences = 10.716 .. 11.910 (median 11.244)

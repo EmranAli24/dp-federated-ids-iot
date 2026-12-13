@@ -1,0 +1,16 @@
+{
+  "dataset": "botiot",
+  "epochs_run": 95,
+  "val": {
+    "split": "val",
+    "accuracy": 0.9837209555897201,
+    "macro_f1": 0.9682420137504739,
+    "weighted_f1": 0.9837348052386753
+  },
+  "test": {
+    "split": "test",
+    "accuracy": 0.9836364974526581,
+    "macro_f1": 0.957755886692371,
+    "weighted_f1": 0.9836523104778299
+  }
+}

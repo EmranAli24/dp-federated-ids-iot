@@ -1,0 +1,39 @@
+{
+  "dataset": "botiot",
+  "variant": "no_bilstm",
+  "seed": 44,
+  "params": 9029,
+  "epochs_run": 20,
+  "best_epoch": 12,
+  "minutes": 23.78914868036906,
+  "val": {
+    "split": "val",
+    "accuracy": 0.9560912847687896,
+    "macro_f1": 0.8799893735029312,
+    "weighted_f1": 0.956151443895416,
+    "cohen_kappa": 0.9161065648305831,
+    "mcc": 0.9162979623930689,
+    "per_class_recall": {
+      "DDoS": 0.9479347250625447,
+      "DoS": 0.9636178541563147,
+      "Normal": 1.0,
+      "Reconnaissance": 0.9920948616600791,
+      "Theft": 0.875
+    }
+  },
+  "test": {
+    "split": "test",
+    "accuracy": 0.9560341608219096,
+    "macro_f1": 0.8491737823246928,
+    "weighted_f1": 0.9561046586466002,
+    "cohen_kappa": 0.915992191069507,
+    "mcc": 0.9161655751445618,
+    "per_class_recall": {
+      "DDoS": 0.9484488459122924,
+      "DoS": 0.9630300679892866,
+      "Normal": 1.0,
+      "Reconnaissance": 0.9894609726643978,
+      "Theft": 1.0
+    }
+  }
+}

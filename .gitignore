@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+raw/
+processed/*/*.npz
+processed/*/tierB/
+processed/*/*.joblib

@@ -1,0 +1,18 @@
+{
+  "dataset": "botiot",
+  "aggregation": "fedavg",
+  "num_clients": 5,
+  "num_rounds": 60,
+  "val": {
+    "split": "val",
+    "accuracy": 0.9811940510069456,
+    "macro_f1": 0.951874834745529,
+    "weighted_f1": 0.9812074335881821
+  },
+  "test": {
+    "split": "test",
+    "accuracy": 0.9810441784584016,
+    "macro_f1": 0.9059666103101606,
+    "weighted_f1": 0.981060187575839
+  }
+}

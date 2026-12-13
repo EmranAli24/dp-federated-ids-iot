@@ -1,0 +1,31 @@
+{
+  "dataset": "botiot",
+  "attack_type": "label_flip",
+  "n_malicious": 1,
+  "n_clients": 5,
+  "malicious_frac": 0.2,
+  "dp": true,
+  "num_rounds": 30,
+  "epsilon": 0.9078193616671583,
+  "benign_class": "Normal",
+  "val": {
+    "split": "val",
+    "accuracy": 0.6636981671082617,
+    "macro_f1": 0.36666368358298784,
+    "weighted_f1": 0.6843314094898437,
+    "cohen_kappa": 0.3930965883110853,
+    "mcc": 0.40226377356683274,
+    "attack_success_rate": 0.07518729348643963,
+    "n_attack_samples": 366804
+  },
+  "test": {
+    "split": "test",
+    "accuracy": 0.6624070131633106,
+    "macro_f1": 0.3649760935517442,
+    "weighted_f1": 0.683246446457092,
+    "cohen_kappa": 0.39101665617588477,
+    "mcc": 0.4001762115763644,
+    "attack_success_rate": 0.07596658724230247,
+    "n_attack_samples": 366806
+  }
+}

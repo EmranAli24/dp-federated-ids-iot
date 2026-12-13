@@ -1,0 +1,22 @@
+{
+  "dataset": "nbaiot",
+  "dp_clipping": "flat",
+  "target_epsilon": 2.0,
+  "actual_epsilon": 2.2706233324928906,
+  "delta": 1e-05,
+  "noise_mult": 1.689453125,
+  "final_clip_norm": 1.0,
+  "num_rounds": 30,
+  "val": {
+    "split": "val",
+    "accuracy": 0.8716121212121212,
+    "macro_f1": 0.8412292016675802,
+    "weighted_f1": 0.8412292016675802
+  },
+  "test": {
+    "split": "test",
+    "accuracy": 0.8718242424242424,
+    "macro_f1": 0.8414279264271006,
+    "weighted_f1": 0.8414279264271007
+  }
+}

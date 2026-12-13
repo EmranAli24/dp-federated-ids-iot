@@ -1,0 +1,37 @@
+{
+  "title": "Code and results: Privacy-preserving intrusion detection in IoT networks using differentially private federated learning and robustness to poisoning attacks",
+  "upload_type": "software",
+  "description": "Code, configuration, per-run metrics, training histories, test-set predictions and trained checkpoints for the article \"Privacy-preserving intrusion detection in IoT networks using differentially private federated learning and robustness to poisoning attacks\" (PLOS ONE, under revision). Datasets are not redistributed; see README for their sources.",
+  "creators": [
+    {
+      "name": "Emon, Abdullah",
+      "affiliation": "Department of Computer Science and Engineering, University of Chittagong, Chattogram, Bangladesh"
+    },
+    {
+      "name": "Al Mahmud, Saad",
+      "affiliation": "Department of Computer Science and Engineering, University of Chittagong, Chattogram, Bangladesh"
+    },
+    {
+      "name": "Ali, Emran",
+      "affiliation": "Department of Computer Science and Engineering, University of Chittagong, Chattogram, Bangladesh"
+    },
+    {
+      "name": "Faruk, Omar",
+      "affiliation": "Department of Computer Science and Engineering, University of Chittagong, Chattogram, Bangladesh"
+    },
+    {
+      "name": "Ahmed, Iqbal",
+      "affiliation": "Department of Computer Science and Engineering, University of Chittagong, Chattogram, Bangladesh"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "intrusion detection",
+    "Internet of Things",
+    "federated learning",
+    "differential privacy",
+    "poisoning attacks",
+    "BoT-IoT",
+    "N-BaIoT"
+  ]
+}
