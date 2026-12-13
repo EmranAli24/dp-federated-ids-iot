@@ -46,7 +46,7 @@ Plain-language summary: Tier B means 4 small groups of new training runs. Each o
   Use the same suffix for the metrics/history JSON names.
 - The data split stays the seed-42 split (processed/ is reused). Only the training randomness changes. Say so in the paper.
 - Runs: fedavg_s43, fedprox_s43, fedavg_s44, fedprox_s44 (BoT-IoT only).
-- Report: mean ± SD over seeds 42-44 for macro-F1, with the fp32 evaluation from `tierA_inference.py` (add the 4 new model files to its run list).
+- Report: mean ± SD over seeds 42-44 for macro-F1, with the fp32 evaluation from `tierA_inference.py --tierB` (finds every Tier B model in `checkpoints/tierB/` automatically; results in `outputs/revision_tierB/rescored/`).
 
 ## B2: SMOTE ablation (centralised, BoT-IoT, seeds 42-44)
 Arms: (a) **no SMOTE, class-weighted loss**; (b) **reduced SMOTE**.
