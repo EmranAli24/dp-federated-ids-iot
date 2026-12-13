@@ -35,6 +35,8 @@ ap.add_argument('--root', default='/content/drive/MyDrive/IDS_Research_revision'
 ap.add_argument('--timing-only', action='store_true')
 ap.add_argument('--boot', type=int, default=2000)
 ap.add_argument('--eval-bs', type=int, default=8192)
+ap.add_argument('--tierB', action='store_true',
+                help='re-score the Tier B models in checkpoints/tierB/ instead of the 47 reported runs')
 args = ap.parse_args()
 
 ROOT = args.root
@@ -44,7 +46,7 @@ from fl_ids_lib import build_model, BahdanauAttention   # noqa: E402
 
 CONFIG = json.load(open(f'{ROOT}/config.json'))
 PROC, CKPT = f'{ROOT}/processed', f'{ROOT}/checkpoints'
-OUT = f'{ROOT}/outputs/revision_tierA'
+OUT = f'{ROOT}/outputs/revision_tierB/rescored' if args.tierB else f'{ROOT}/outputs/revision_tierA'
 os.makedirs(f'{OUT}/preds', exist_ok=True)
 DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 torch.backends.cuda.matmul.allow_tf32 = False      # strict fp32
@@ -132,8 +134,24 @@ def load_model(sd, input_dim, num_classes, family):
     raise RuntimeError('no architecture matched this state dict')
 
 
+def find_runs_tierB():
+    """(tag, dataset, path, key, family) for the Tier B runs (checkpoints/tierB/)."""
+    B, runs = f'{CKPT}/tierB', []
+    for p in sorted(glob.glob(f'{B}/federated_*_model.pt')):          # B1 (NB03 format)
+        runs.append((os.path.basename(p)[:-9], 'botiot', p, 'model_state_dict', 'plain'))
+    for p in sorted(glob.glob(f'{B}/smoteabl_*_model.pt')):           # B2 (NB06 format, bare)
+        runs.append((os.path.basename(p)[:-9], 'botiot', p, None, 'abl_full'))
+    for p in sorted(glob.glob(f'{B}/rob_*_bounded_checkpoint.pt')):   # B3 (NB05 format)
+        runs.append((os.path.basename(p)[:-14], 'botiot', p, 'best_state', 'dp'))
+    for p in sorted(glob.glob(f'{B}/dpsens_*_model.pt')):             # B4 (NB04 format)
+        runs.append((os.path.basename(p)[:-9], 'botiot', p, 'model_state_dict', 'dp'))
+    return runs
+
+
 def find_runs():
     """(tag, dataset, path, key, family) for every reported run."""
+    if args.tierB:
+        return find_runs_tierB()
     runs = []
     for ds in ('botiot', 'nbaiot'):
         runs.append((f'central_{ds}', ds, f'{CKPT}/central_{ds}_model.pt', 'model_state_dict', 'plain'))
@@ -154,7 +172,12 @@ def find_runs():
 
 
 def get_sd(path, key):
-    ck = torch.load(path, map_location='cpu', weights_only=True)   # tensors + plain data only
+    try:
+        ck = torch.load(path, map_location='cpu', weights_only=True)   # tensors + plain data only
+    except Exception as e:   # e.g. a numpy scalar in the stored history; these are the project's own files
+        print(f'  [note] {os.path.basename(path)}: weights_only load refused ({type(e).__name__}); '
+              f'loading as a full checkpoint (own, trusted file)')
+        ck = torch.load(path, map_location='cpu', weights_only=False)
     if key is None:                      # NB06 saves the bare best_state dict
         return ck if 'model_state_dict' not in ck else ck['model_state_dict']
     return ck[key]
@@ -245,11 +268,26 @@ msg = (f'TIMING: {runs[0][0]} ({fam0}) {sec_per_row*1e6:.1f} us/row on {versions
        f'{len(runs)} runs x test sets = {tot_rows:,} rows -> about {tot_rows*sec_per_row/60:.1f} min '
        f'of inference (DP models with DPLSTM are slower; add the bootstrap, about 1 min).')
 print(msg); open(f'{OUT}/timing.txt', 'w').write(msg + '\n')
+# ---- every checkpoint must open and match an architecture BEFORE the full run
+bad = []
+for tag, ds, path, key, fam in runs:
+    try:
+        _meta = json.load(open(f'{PROC}/{ds}/meta.json'))
+        _, _arch = load_model(get_sd(path, key), _meta['input_dim'], _meta['num_classes'], fam)
+        print(f'  [ok] {tag:42s} -> {_arch}')
+    except Exception as e:
+        bad.append(tag); print(f'  [FAIL] {tag}: {type(e).__name__}: {e}')
+print(f'CHECKPOINTS: {len(runs) - len(bad)}/{len(runs)} open correctly' + (f'; FAILED: {bad}' if bad else ''))
+if bad:
+    sys.exit('Fix the failed checkpoints before the full run (tell Claude).')
 if args.timing_only:
     sys.exit(0)
 
 # ---- 3 + 4. all runs
 splits, dups, results = {}, {}, {}
+_partial = f'{OUT}/metrics_partial.json'
+if os.path.exists(_partial):
+    results = json.load(open(_partial)); print(f'[RESUME] {len(results)} runs already scored')
 for tag, ds, path, key, fam in runs:
     if ds not in splits:
         splits[ds] = load_split(ds)
@@ -262,6 +300,8 @@ for tag, ds, path, key, fam in runs:
         dups[ds]['_mask'] = dm
         print(f'[{ds}] duplicates:', {k: v for k, v in dups[ds].items() if k != '_mask'})
     X, y, meta = splits[ds]
+    if tag in results and os.path.exists(f'{OUT}/preds/{tag}.npz'):
+        continue
     t1 = time.time()
     model, arch = load_model(get_sd(path, key), meta['input_dim'], meta['num_classes'], fam)
     yp = predict(model, X)
@@ -271,6 +311,7 @@ for tag, ds, path, key, fam in runs:
     res['dedup'] = full_metrics(y[keep], yp[keep], meta['class_names'], 0)
     res.update(dataset=ds, checkpoint=os.path.basename(path), weights=key or 'best_state', architecture=arch)
     results[tag] = res
+    json.dump(results, open(_partial, 'w'), indent=2)   # saved after every run
     print(f'{tag:42s} {arch:18s} acc={res["accuracy"]*100:6.2f} macroF1={res["macro_f1"]*100:6.2f} '
           f'CI=[{res["bootstrap"]["macro_f1_ci"][0]*100:.2f}, {res["bootstrap"]["macro_f1_ci"][1]*100:.2f}] '
           f'dedup macroF1={res["dedup"]["macro_f1"]*100:6.2f}  ({time.time()-t1:.0f}s)')
@@ -286,4 +327,7 @@ with open(f'{OUT}/metrics_all.csv', 'w') as fh:
         lo, hi = r['bootstrap']['macro_f1_ci']
         fh.write(f'{t},{r["dataset"]},{r["architecture"]},{r["accuracy"]:.6f},{r["macro_f1"]:.6f},{lo:.6f},{hi:.6f},'
                  f'{r["weighted_f1"]:.6f},{r["cohen_kappa"]:.6f},{r["mcc"]:.6f},{r["dedup"]["n_test"]},{r["dedup"]["macro_f1"]:.6f}\n')
+if args.tierB:
+    print('Tier B: compare B1 with federated_botiot_* (seed 42), B2 with abl_botiot_full_s42-44, '
+          'B3 with rob_botiot_dpoff_*, B4 among themselves (short schedule).')
 print(f'\nDone. Results in {OUT}/  -- check: central/federated rows must equal outputs/backfill_*_metrics.json')
