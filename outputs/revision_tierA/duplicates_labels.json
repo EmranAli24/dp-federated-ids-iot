@@ -1,0 +1,180 @@
+{
+  "nbaiot": {
+    "n_train_rows": 1320000,
+    "n_train_unique_vectors": 760440,
+    "train_vectors_with_several_labels": 2,
+    "train_rows_on_such_vectors": 122725,
+    "n_test": 165000,
+    "test_in_train": 90398,
+    "test_in_train_same_label_only": 75064,
+    "test_in_train_vector_has_several_labels": 15334,
+    "test_in_train_only_other_label": 0,
+    "lookup_ceiling_accuracy_on_duplicated_rows": 0.99615035730879,
+    "most_common_label_sets_in_train": {
+      "gafgyt_tcp + gafgyt_udp": 2
+    },
+    "per_class": {
+      "benign": {
+        "n_test": 15000,
+        "in_train": 733,
+        "in_train_same_label_only": 733,
+        "in_train_vector_has_several_labels": 0,
+        "in_train_only_other_label": 0,
+        "left_after_dedup": 14267,
+        "lookup_ceiling_correct": 733
+      },
+      "gafgyt_combo": {
+        "n_test": 15000,
+        "in_train": 12969,
+        "in_train_same_label_only": 12969,
+        "in_train_vector_has_several_labels": 0,
+        "in_train_only_other_label": 0,
+        "left_after_dedup": 2031,
+        "lookup_ceiling_correct": 12969
+      },
+      "gafgyt_junk": {
+        "n_test": 15000,
+        "in_train": 14734,
+        "in_train_same_label_only": 14734,
+        "in_train_vector_has_several_labels": 0,
+        "in_train_only_other_label": 0,
+        "left_after_dedup": 266,
+        "lookup_ceiling_correct": 14734
+      },
+      "gafgyt_scan": {
+        "n_test": 15000,
+        "in_train": 14743,
+        "in_train_same_label_only": 14743,
+        "in_train_vector_has_several_labels": 0,
+        "in_train_only_other_label": 0,
+        "left_after_dedup": 257,
+        "lookup_ceiling_correct": 14743
+      },
+      "gafgyt_tcp": {
+        "n_test": 15000,
+        "in_train": 14990,
+        "in_train_same_label_only": 14642,
+        "in_train_vector_has_several_labels": 348,
+        "in_train_only_other_label": 0,
+        "left_after_dedup": 10,
+        "lookup_ceiling_correct": 14642
+      },
+      "gafgyt_udp": {
+        "n_test": 15000,
+        "in_train": 14992,
+        "in_train_same_label_only": 6,
+        "in_train_vector_has_several_labels": 14986,
+        "in_train_only_other_label": 0,
+        "left_after_dedup": 8,
+        "lookup_ceiling_correct": 14992
+      },
+      "mirai_ack": {
+        "n_test": 15000,
+        "in_train": 3753,
+        "in_train_same_label_only": 3753,
+        "in_train_vector_has_several_labels": 0,
+        "in_train_only_other_label": 0,
+        "left_after_dedup": 11247,
+        "lookup_ceiling_correct": 3753
+      },
+      "mirai_scan": {
+        "n_test": 15000,
+        "in_train": 3737,
+        "in_train_same_label_only": 3737,
+        "in_train_vector_has_several_labels": 0,
+        "in_train_only_other_label": 0,
+        "left_after_dedup": 11263,
+        "lookup_ceiling_correct": 3737
+      },
+      "mirai_syn": {
+        "n_test": 15000,
+        "in_train": 3352,
+        "in_train_same_label_only": 3352,
+        "in_train_vector_has_several_labels": 0,
+        "in_train_only_other_label": 0,
+        "left_after_dedup": 11648,
+        "lookup_ceiling_correct": 3352
+      },
+      "mirai_udp": {
+        "n_test": 15000,
+        "in_train": 1885,
+        "in_train_same_label_only": 1885,
+        "in_train_vector_has_several_labels": 0,
+        "in_train_only_other_label": 0,
+        "left_after_dedup": 13115,
+        "lookup_ceiling_correct": 1885
+      },
+      "mirai_udpplain": {
+        "n_test": 15000,
+        "in_train": 4510,
+        "in_train_same_label_only": 4510,
+        "in_train_vector_has_several_labels": 0,
+        "in_train_only_other_label": 0,
+        "left_after_dedup": 10490,
+        "lookup_ceiling_correct": 4510
+      }
+    }
+  },
+  "botiot": {
+    "n_train_rows": 6601040,
+    "n_train_unique_vectors": 5811111,
+    "train_vectors_with_several_labels": 2,
+    "train_rows_on_such_vectors": 4,
+    "n_test": 366853,
+    "test_in_train": 25,
+    "test_in_train_same_label_only": 25,
+    "test_in_train_vector_has_several_labels": 0,
+    "test_in_train_only_other_label": 0,
+    "lookup_ceiling_accuracy_on_duplicated_rows": 1.0,
+    "most_common_label_sets_in_train": {
+      "DDoS + DoS": 2
+    },
+    "per_class": {
+      "DDoS": {
+        "n_test": 192663,
+        "in_train": 0,
+        "in_train_same_label_only": 0,
+        "in_train_vector_has_several_labels": 0,
+        "in_train_only_other_label": 0,
+        "left_after_dedup": 192663,
+        "lookup_ceiling_correct": 0
+      },
+      "DoS": {
+        "n_test": 165026,
+        "in_train": 0,
+        "in_train_same_label_only": 0,
+        "in_train_vector_has_several_labels": 0,
+        "in_train_only_other_label": 0,
+        "left_after_dedup": 165026,
+        "lookup_ceiling_correct": 0
+      },
+      "Normal": {
+        "n_test": 47,
+        "in_train": 1,
+        "in_train_same_label_only": 1,
+        "in_train_vector_has_several_labels": 0,
+        "in_train_only_other_label": 0,
+        "left_after_dedup": 46,
+        "lookup_ceiling_correct": 1
+      },
+      "Reconnaissance": {
+        "n_test": 9109,
+        "in_train": 24,
+        "in_train_same_label_only": 24,
+        "in_train_vector_has_several_labels": 0,
+        "in_train_only_other_label": 0,
+        "left_after_dedup": 9085,
+        "lookup_ceiling_correct": 24
+      },
+      "Theft": {
+        "n_test": 8,
+        "in_train": 0,
+        "in_train_same_label_only": 0,
+        "in_train_vector_has_several_labels": 0,
+        "in_train_only_other_label": 0,
+        "left_after_dedup": 8,
+        "lookup_ceiling_correct": 0
+      }
+    }
+  }
+}
