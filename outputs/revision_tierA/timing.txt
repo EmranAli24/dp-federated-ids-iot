@@ -1,0 +1,1 @@
+TIMING: central_botiot (plain) 13.9 us/row on Tesla T4; 47 runs x test sets = 14,618,002 rows -> about 3.4 min of inference (DP models with DPLSTM are slower; add the bootstrap, about 1 min).

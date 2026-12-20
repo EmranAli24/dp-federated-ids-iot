@@ -41,6 +41,11 @@ scaler to `processed/` (seed 42). `processed/*/meta.json` here lets you check th
   counts, bootstrap confidence intervals, train/test duplicate check; writes the test-set predictions.
 * `tierB/`: additional runs requested in review (extra seeds for FedAvg/FedProx, SMOTE ablation,
   server-side update-norm bounding, DP clipping-norm/learning-rate sensitivity); `TIER_B_RUNSHEET.md`.
+  Their models are in `checkpoints/tierB/`, their metrics in `outputs/revision_tierB/`, and the fp32
+  re-evaluation (metrics, confusion matrices, confidence intervals, predictions) in
+  `outputs/revision_tierB/rescored/`.
+* `duplicate_labels_check.py`: for every test row that also occurs in a training shard, checks whether
+  the training set holds the same label, another label, or several labels for that feature vector.
 
 ## Important note on the DP-sweep epsilon values
 In `outputs/dp_*_metrics.json` (E3, E4) the field `actual_epsilon` was logged with one privacy

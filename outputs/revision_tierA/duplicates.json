@@ -1,0 +1,34 @@
+{
+  "botiot": {
+    "n_test": 366853,
+    "test_rows_also_in_train": 25,
+    "share": 6.814718702041417e-05,
+    "duplicate_rows_within_test": 0,
+    "by_class": {
+      "DDoS": 0,
+      "DoS": 0,
+      "Normal": 1,
+      "Reconnaissance": 24,
+      "Theft": 0
+    }
+  },
+  "nbaiot": {
+    "n_test": 165000,
+    "test_rows_also_in_train": 90398,
+    "share": 0.5478666666666666,
+    "duplicate_rows_within_test": 38616,
+    "by_class": {
+      "benign": 733,
+      "gafgyt_combo": 12969,
+      "gafgyt_junk": 14734,
+      "gafgyt_scan": 14743,
+      "gafgyt_tcp": 14990,
+      "gafgyt_udp": 14992,
+      "mirai_ack": 3753,
+      "mirai_scan": 3737,
+      "mirai_syn": 3352,
+      "mirai_udp": 1885,
+      "mirai_udpplain": 4510
+    }
+  }
+}

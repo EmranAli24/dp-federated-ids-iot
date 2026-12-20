@@ -1,0 +1,25 @@
+{
+  "dataset": "botiot",
+  "dp_clipping": "flat",
+  "target_epsilon": 2.0,
+  "actual_epsilon": 1.4078931053031853,
+  "clip_norm": 0.5,
+  "learning_rate": 0.001,
+  "local_epochs": 2,
+  "delta": 1e-05,
+  "noise_mult": 0.83984375,
+  "final_clip_norm": 0.5,
+  "num_rounds": 10,
+  "val": {
+    "split": "val",
+    "accuracy": 0.8846155942996086,
+    "macro_f1": 0.526099983537589,
+    "weighted_f1": 0.8839193322505423
+  },
+  "test": {
+    "split": "test",
+    "accuracy": 0.8839807770414853,
+    "macro_f1": 0.5257699666908288,
+    "weighted_f1": 0.8832570226648446
+  }
+}

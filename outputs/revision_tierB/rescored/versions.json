@@ -1,0 +1,15 @@
+{
+  "python": "3.13.18",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "gpu": "Tesla T4",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "sklearn": "1.6.1",
+  "imblearn": "0.14.2",
+  "opacus": "1.6.0",
+  "matplotlib": "3.10.0",
+  "seaborn": "0.13.2",
+  "scipy": "1.16.3"
+}

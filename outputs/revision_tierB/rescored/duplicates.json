@@ -1,0 +1,15 @@
+{
+  "botiot": {
+    "n_test": 366853,
+    "test_rows_also_in_train": 25,
+    "share": 6.814718702041417e-05,
+    "duplicate_rows_within_test": 0,
+    "by_class": {
+      "DDoS": 0,
+      "DoS": 0,
+      "Normal": 1,
+      "Reconnaissance": 24,
+      "Theft": 0
+    }
+  }
+}

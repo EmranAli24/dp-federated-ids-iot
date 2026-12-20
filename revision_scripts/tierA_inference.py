@@ -41,6 +41,22 @@ args = ap.parse_args()
 
 ROOT = args.root
 assert not ROOT.rstrip('/').endswith('/IDS_Research'), 'Run on the COPY, not the original folder.'
+
+# Opacus is needed to rebuild the DP / robustness models (DPLSTM). Colab does not ship it.
+# Install the version the original runs used (NB04/NB05 printed "Opacus : 1.6.0") into
+# THIS interpreter (sys.executable), so a `!pip` that points at another Python cannot miss.
+OPACUS_VERSION = '1.6.0'
+try:
+    import opacus  # noqa: F401
+except ModuleNotFoundError:
+    import subprocess
+    print(f'[SETUP] Opacus not found -> installing opacus=={OPACUS_VERSION} into {sys.executable}', flush=True)
+    subprocess.check_call([sys.executable, '-m', 'pip', 'install', '-q', f'opacus=={OPACUS_VERSION}'])
+    import importlib; importlib.invalidate_caches()
+    import opacus  # noqa: F401
+if opacus.__version__ != OPACUS_VERSION:
+    print(f'[WARN] opacus {opacus.__version__} installed; the original runs used {OPACUS_VERSION}', flush=True)
+print(f'[SETUP] opacus {opacus.__version__} | torch {torch.__version__} | python {sys.executable}', flush=True)
 sys.path.append(f'{ROOT}/lib')
 from fl_ids_lib import build_model, BahdanauAttention   # noqa: E402
 

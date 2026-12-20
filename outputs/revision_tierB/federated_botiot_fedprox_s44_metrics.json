@@ -1,0 +1,18 @@
+{
+  "dataset": "botiot",
+  "aggregation": "fedprox",
+  "num_clients": 5,
+  "num_rounds": 60,
+  "val": {
+    "split": "val",
+    "accuracy": 0.9668503919836883,
+    "macro_f1": 0.8344275324903494,
+    "weighted_f1": 0.967035755807746
+  },
+  "test": {
+    "split": "test",
+    "accuracy": 0.9667332691841146,
+    "macro_f1": 0.8146763455503032,
+    "weighted_f1": 0.9669306063505226
+  }
+}

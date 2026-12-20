@@ -1,0 +1,1 @@
+TIMING: federated_botiot_fedavg_s43 (plain) 13.7 us/row on Tesla T4; 17 runs x test sets = 6,236,501 rows -> about 1.4 min of inference (DP models with DPLSTM are slower; add the bootstrap, about 1 min).
