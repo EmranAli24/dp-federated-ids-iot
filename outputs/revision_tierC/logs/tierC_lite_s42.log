@@ -1,0 +1,307 @@
+
+######## 2026-12-21T18:29:58  pid 9280  --root C:\IDS\tierC_package --variant lite --seed 42
+[SETUP] versions: {"python": "3.12.10", "platform": "Windows-11-10.0.26300-SP0", "torch": "2.14.1+cu130", "cuda": "13.0", "gpu": "NVIDIA GeForce RTX 3060", "numpy": "2.5.5", "sklearn": "1.10.0", "opacus": "1.6.0", "pandas": "3.1.2"}
+[botiot] 5 clients | val=366,852 test=366,853 input_dim=14 classes=5
+
+====================================================================
+rob_botiot_dpoff_none_0_lite_s42   DP=OFF  attack=none  malicious=none (0/5 = 0 %)
+benign class = 'Normal' (index 2)
+====================================================================
+    [saved] round 1 client 0 (18:33, 3.7 min into round)
+    [saved] round 1 client 3 (18:34, 4.2 min into round)
+  R  1/15  clients=[0, 3]  val_loss=0.3608 val_acc=0.8730 val_f1=0.5419  ** BEST **  [4.2 min  ETA=0:59:26]
+    [saved] round 2 client 3 (18:34, 0.6 min into round)
+    [saved] round 2 client 4 (18:40, 5.8 min into round)
+  R  2/15  clients=[3, 4]  val_loss=0.0758 val_acc=0.9666 val_f1=0.9140  ** BEST **  [5.8 min  ETA=1:15:53]
+    [saved] round 3 client 0 (18:43, 3.4 min into round)
+    [saved] round 3 client 1 (18:45, 5.7 min into round)
+  R  3/15  clients=[0, 1]  val_loss=0.1659 val_acc=0.9261 val_f1=0.8056  [5.7 min  ETA=1:08:32]
+    [saved] round 4 client 2 (18:48, 2.7 min into round)
+    [saved] round 4 client 3 (18:49, 3.2 min into round)
+  R  4/15  clients=[2, 3]  val_loss=0.0871 val_acc=0.9638 val_f1=0.8108  [3.3 min  ETA=0:35:53]
+
+######## 2026-12-21T18:54:14  pid 8212  --root C:\IDS\tierC_package --variant lite --seed 42
+[SETUP] versions: {"python": "3.12.10", "platform": "Windows-11-10.0.26300-SP0", "torch": "2.14.1+cu130", "cuda": "13.0", "gpu": "NVIDIA GeForce RTX 3060", "numpy": "2.5.5", "sklearn": "1.10.0", "opacus": "1.6.0", "pandas": "3.1.2"}
+[botiot] 5 clients | val=366,852 test=366,853 input_dim=14 classes=5
+
+====================================================================
+rob_botiot_dpoff_none_0_lite_s42   DP=OFF  attack=none  malicious=none (0/5 = 0 %)
+benign class = 'Normal' (index 2)
+====================================================================
+  [RESUME] from round 5/15, accountant entries 0
+    [saved] round 5 client 0 (18:57, 3.6 min into round)
+    [saved] round 5 client 2 (19:00, 6.3 min into round)
+  R  5/15  clients=[0, 2]  val_loss=0.0961 val_acc=0.9590 val_f1=0.7700  [6.3 min  ETA=1:03:06]
+    [saved] round 6 client 0 (19:04, 3.5 min into round)
+    [saved] round 6 client 3 (19:04, 4.0 min into round)
+  R  6/15  clients=[0, 3]  val_loss=0.1986 val_acc=0.9278 val_f1=0.7884  [4.0 min  ETA=0:36:00]
+    [saved] round 7 client 0 (19:07, 3.3 min into round)
+
+######## 2026-12-21T19:13:34  pid 17940  --root C:\IDS\tierC_package --variant lite --seed 42
+[SETUP] versions: {"python": "3.12.10", "platform": "Windows-11-10.0.26300-SP0", "torch": "2.14.1+cu130", "cuda": "13.0", "gpu": "NVIDIA GeForce RTX 3060", "numpy": "2.5.5", "sklearn": "1.10.0", "opacus": "1.6.0", "pandas": "3.1.2"}
+[botiot] 5 clients | val=366,852 test=366,853 input_dim=14 classes=5
+
+====================================================================
+rob_botiot_dpoff_none_0_lite_s42   DP=OFF  attack=none  malicious=none (0/5 = 0 %)
+benign class = 'Normal' (index 2)
+====================================================================
+  [RESUME] from round 7/15, clients already done in it: [0], accountant entries 0
+    [saved] round 7 client 2 (19:16, 2.6 min into round)
+  R  7/15  clients=[0, 2]  val_loss=0.0775 val_acc=0.9593 val_f1=0.8078  [2.6 min  ETA=0:20:49]
+    [saved] round 8 client 3 (19:16, 0.4 min into round)
+    [saved] round 8 client 4 (19:21, 5.4 min into round)
+  R  8/15  clients=[3, 4]  val_loss=0.0517 val_acc=0.9758 val_f1=0.9504  ** BEST **  [5.4 min  ETA=0:37:42]
+    [saved] round 9 client 3 (19:22, 0.4 min into round)
+    [saved] round 9 client 4 (19:26, 5.3 min into round)
+  R  9/15  clients=[3, 4]  val_loss=0.0467 val_acc=0.9782 val_f1=0.9403  [5.3 min  ETA=0:31:44]
+    [saved] round 10 client 0 (19:30, 3.4 min into round)
+    [saved] round 10 client 2 (19:32, 6.0 min into round)
+  R 10/15  clients=[0, 2]  val_loss=0.1365 val_acc=0.9513 val_f1=0.6662  [6.0 min  ETA=0:29:58]
+    [saved] round 11 client 2 (19:35, 2.6 min into round)
+    [saved] round 11 client 4 (19:40, 7.5 min into round)
+  R 11/15  clients=[2, 4]  val_loss=0.0544 val_acc=0.9761 val_f1=0.9527  ** BEST **  [7.5 min  ETA=0:30:08]
+    [saved] round 12 client 0 (19:43, 3.5 min into round)
+    [saved] round 12 client 2 (19:46, 6.0 min into round)
+  R 12/15  clients=[0, 2]  val_loss=0.0751 val_acc=0.9660 val_f1=0.8098  [6.0 min  ETA=0:18:07]
+    [saved] round 13 client 0 (19:49, 3.4 min into round)
+    [saved] round 13 client 4 (19:54, 8.4 min into round)
+  R 13/15  clients=[0, 4]  val_loss=0.1302 val_acc=0.9621 val_f1=0.8472  [8.4 min  ETA=0:16:51]
+    [saved] round 14 client 0 (19:58, 3.5 min into round)
+    [saved] round 14 client 2 (20:00, 6.0 min into round)
+  R 14/15  clients=[0, 2]  val_loss=0.0656 val_acc=0.9692 val_f1=0.8829  [6.1 min  ETA=0:06:03]
+    [saved] round 15 client 0 (20:04, 3.3 min into round)
+    [saved] round 15 client 1 (20:06, 5.6 min into round)
+  R 15/15  clients=[0, 1]  val_loss=0.1224 val_acc=0.9493 val_f1=0.9199  [5.6 min  ETA=0:00:00]
+[RECORD] rob_botiot_dpoff_none_0_lite_s42  Acc=97.59%  MacroF1=89.74%  ASR=0.00%  Kappa=0.9541  MCC=0.9548
+[botiot] 5 clients | val=366,852 test=366,853 input_dim=14 classes=5
+
+====================================================================
+rob_botiot_dpoff_label_flip_1_lite_s42   DP=OFF  attack=label_flip  malicious=[0] (1/5 = 20 %)
+benign class = 'Normal' (index 2)
+====================================================================
+  [poison] client 0: 851,165 attack rows relabelled benign
+    [saved] round 1 client 0 (20:09, 3.3 min into round)
+    [saved] round 1 client 1 (20:12, 5.6 min into round)
+  R  1/15  clients=[0, 1]  val_loss=8.7809 val_acc=0.0552 val_f1=0.0382  ** BEST **  [5.6 min  ETA=1:18:46]
+    [saved] round 2 client 0 (20:15, 3.5 min into round)
+    [saved] round 2 client 4 (20:20, 8.5 min into round)
+  R  2/15  clients=[0, 4]  val_loss=0.1489 val_acc=0.9402 val_f1=0.7468  ** BEST **  [8.5 min  ETA=1:50:29]
+    [saved] round 3 client 0 (20:24, 3.3 min into round)
+    [saved] round 3 client 1 (20:26, 5.5 min into round)
+  R  3/15  clients=[0, 1]  val_loss=3.8872 val_acc=0.3488 val_f1=0.2035  [5.6 min  ETA=1:06:42]
+    [saved] round 4 client 0 (20:29, 3.3 min into round)
+    [saved] round 4 client 4 (20:34, 8.3 min into round)
+  R  4/15  clients=[0, 4]  val_loss=0.1926 val_acc=0.9222 val_f1=0.7442  [8.3 min  ETA=1:31:10]
+    [saved] round 5 client 0 (20:37, 3.4 min into round)
+    [saved] round 5 client 3 (20:38, 3.8 min into round)
+  R  5/15  clients=[0, 3]  val_loss=21.6606 val_acc=0.0001 val_f1=0.0001  [3.8 min  ETA=0:38:10]
+    [saved] round 6 client 0 (20:41, 3.3 min into round)
+    [saved] round 6 client 1 (20:43, 5.5 min into round)
+  R  6/15  clients=[0, 1]  val_loss=13.1819 val_acc=0.0691 val_f1=0.0537  [5.5 min  ETA=0:49:50]
+    [saved] round 7 client 0 (20:47, 3.3 min into round)
+    [saved] round 7 client 3 (20:47, 3.8 min into round)
+  R  7/15  clients=[0, 3]  val_loss=32.3248 val_acc=0.0001 val_f1=0.0001  [3.8 min  ETA=0:30:20]
+    [saved] round 8 client 0 (20:51, 3.3 min into round)
+    [saved] round 8 client 4 (20:55, 8.2 min into round)
+  R  8/15  clients=[0, 4]  val_loss=0.1859 val_acc=0.9346 val_f1=0.6628  [8.3 min  ETA=0:57:53]
+    [saved] round 9 client 0 (20:59, 3.3 min into round)
+    [saved] round 9 client 4 (21:04, 8.2 min into round)
+  R  9/15  clients=[0, 4]  val_loss=0.0987 val_acc=0.9622 val_f1=0.7688  ** BEST **  [8.3 min  ETA=0:49:33]
+    [saved] round 10 client 0 (21:07, 3.3 min into round)
+    [saved] round 10 client 1 (21:09, 5.5 min into round)
+  R 10/15  clients=[0, 1]  val_loss=3.9244 val_acc=0.3834 val_f1=0.2191  [5.6 min  ETA=0:27:47]
+    [saved] round 11 client 0 (21:13, 3.3 min into round)
+    [saved] round 11 client 3 (21:13, 3.8 min into round)
+  R 11/15  clients=[0, 3]  val_loss=24.7088 val_acc=0.0001 val_f1=0.0001  [3.8 min  ETA=0:15:12]
+    [saved] round 12 client 0 (21:16, 3.3 min into round)
+    [saved] round 12 client 3 (21:17, 3.8 min into round)
+  R 12/15  clients=[0, 3]  val_loss=44.2481 val_acc=0.0001 val_f1=0.0001  [3.8 min  ETA=0:11:22]
+    [saved] round 13 client 0 (21:20, 3.3 min into round)
+    [saved] round 13 client 1 (21:22, 5.5 min into round)
+  R 13/15  clients=[0, 1]  val_loss=9.4058 val_acc=0.1325 val_f1=0.0894  [5.5 min  ETA=0:11:01]
+    [saved] round 14 client 0 (21:26, 3.3 min into round)
+    [saved] round 14 client 3 (21:26, 3.8 min into round)
+  R 14/15  clients=[0, 3]  val_loss=29.6328 val_acc=0.0001 val_f1=0.0001  [3.8 min  ETA=0:03:48]
+    [saved] round 15 client 0 (21:30, 3.3 min into round)
+    [saved] round 15 client 1 (21:32, 5.5 min into round)
+  R 15/15  clients=[0, 1]  val_loss=6.3684 val_acc=0.2658 val_f1=0.1736  [5.5 min  ETA=0:00:00]
+[RECORD] rob_botiot_dpoff_label_flip_1_lite_s42  Acc=96.26%  MacroF1=72.98%  ASR=0.31%  Kappa=0.9287  MCC=0.9299
+[botiot] 5 clients | val=366,852 test=366,853 input_dim=14 classes=5
+
+====================================================================
+rob_botiot_dpon_label_flip_1_lite_s42   DP=ON  attack=label_flip  malicious=[0] (1/5 = 20 %)
+benign class = 'Normal' (index 2)
+====================================================================
+  [poison] client 0: 851,165 attack rows relabelled benign
+  [DP] ε=2.0 δ=1e-05 noise_mult=0.8936 steps=12390
+  [DP] effective per-example noise σC/B=1.745e-03
+    [saved] round 1 client 0 (21:45, 13.3 min into round)
+    [saved] round 1 client 1 (21:54, 21.9 min into round)
+  R  1/15  clients=[0, 1]  val_loss=13.6308 val_acc=0.0001 val_f1=0.0001  ε=0.790  ** BEST **  [21.9 min  ETA=5:06:31]
+    [saved] round 2 client 0 (22:07, 13.3 min into round)
+    [saved] round 2 client 4 (22:28, 33.9 min into round)
+  R  2/15  clients=[0, 4]  val_loss=1.7145 val_acc=0.6403 val_f1=0.3298  ε=0.790  ** BEST **  [33.9 min  ETA=7:20:43]
+    [saved] round 3 client 0 (22:41, 13.2 min into round)
+    [saved] round 3 client 1 (22:49, 21.7 min into round)
+  R  3/15  clients=[0, 1]  val_loss=12.3755 val_acc=0.0002 val_f1=0.0002  ε=0.845  [21.7 min  ETA=4:20:39]
+    [saved] round 4 client 0 (23:03, 13.2 min into round)
+    [saved] round 4 client 4 (23:23, 33.7 min into round)
+  R  4/15  clients=[0, 4]  val_loss=1.9149 val_acc=0.8035 val_f1=0.4277  ε=0.845  ** BEST **  [33.7 min  ETA=6:11:03]
+    [saved] round 5 client 0 (23:36, 13.2 min into round)
+    [saved] round 5 client 3 (23:38, 14.8 min into round)
+  R  5/15  clients=[0, 3]  val_loss=24.2014 val_acc=0.0001 val_f1=0.0001  ε=1.114  [14.8 min  ETA=2:28:21]
+    [saved] round 6 client 0 (23:51, 13.2 min into round)
+    [saved] round 6 client 1 (00:00, 21.6 min into round)
+  R  6/15  clients=[0, 1]  val_loss=8.1137 val_acc=0.2738 val_f1=0.1423  ε=1.114  [21.6 min  ETA=3:14:39]
+    [saved] round 7 client 0 (00:13, 13.1 min into round)
+    [saved] round 7 client 3 (00:14, 14.7 min into round)
+  R  7/15  clients=[0, 3]  val_loss=32.2796 val_acc=0.0001 val_f1=0.0001  ε=1.195  [14.7 min  ETA=1:57:58]
+    [saved] round 8 client 0 (00:27, 13.1 min into round)
+    [saved] round 8 client 4 (00:48, 33.5 min into round)
+  R  8/15  clients=[0, 4]  val_loss=2.4121 val_acc=0.6641 val_f1=0.3755  ε=1.195  [33.5 min  ETA=3:54:43]
+    [saved] round 9 client 0 (01:01, 13.2 min into round)
+    [saved] round 9 client 4 (01:21, 33.4 min into round)
+  R  9/15  clients=[0, 4]  val_loss=3.1999 val_acc=0.6777 val_f1=0.5320  ε=1.195  ** BEST **  [33.4 min  ETA=3:20:39]
+    [saved] round 10 client 0 (01:34, 13.0 min into round)
+    [saved] round 10 client 1 (01:43, 21.4 min into round)
+  R 10/15  clients=[0, 1]  val_loss=13.0679 val_acc=0.0695 val_f1=0.0484  ε=1.195  [21.4 min  ETA=1:47:09]
+    [saved] round 11 client 0 (01:56, 13.1 min into round)
+    [saved] round 11 client 3 (01:57, 14.7 min into round)
+  R 11/15  clients=[0, 3]  val_loss=31.3071 val_acc=0.0001 val_f1=0.0001  ε=1.267  [14.7 min  ETA=0:58:51]
+    [saved] round 12 client 0 (02:10, 13.0 min into round)
+    [saved] round 12 client 3 (02:12, 14.6 min into round)
+  R 12/15  clients=[0, 3]  val_loss=27.5406 val_acc=0.0001 val_f1=0.0001  ε=1.335  [14.7 min  ETA=0:43:58]
+    [saved] round 13 client 0 (02:25, 13.2 min into round)
+    [saved] round 13 client 1 (02:34, 21.7 min into round)
+  R 13/15  clients=[0, 1]  val_loss=13.9097 val_acc=0.0423 val_f1=0.0336  ε=1.335  [21.8 min  ETA=0:43:30]
+    [saved] round 14 client 0 (02:47, 13.4 min into round)
+    [saved] round 14 client 3 (02:49, 15.0 min into round)
+  R 14/15  clients=[0, 3]  val_loss=37.2985 val_acc=0.0001 val_f1=0.0001  ε=1.400  [15.0 min  ETA=0:15:02]
+    [saved] round 15 client 0 (03:02, 13.4 min into round)
+    [saved] round 15 client 1 (03:11, 21.9 min into round)
+  R 15/15  clients=[0, 1]  val_loss=13.8270 val_acc=0.1306 val_f1=0.0799  ε=1.400  [22.0 min  ETA=0:00:00]
+[RECORD] rob_botiot_dpon_label_flip_1_lite_s42  Acc=67.74%  MacroF1=45.10%  ASR=8.24%  Kappa=0.4297  MCC=0.4350
+[botiot] 5 clients | val=366,852 test=366,853 input_dim=14 classes=5
+
+====================================================================
+rob_botiot_dpon_none_0_lite_s42   DP=ON  attack=none  malicious=none (0/5 = 0 %)
+benign class = 'Normal' (index 2)
+====================================================================
+  [DP] ε=2.0 δ=1e-05 noise_mult=0.8936 steps=12390
+  [DP] effective per-example noise σC/B=1.745e-03
+    [saved] round 1 client 0 (03:24, 13.4 min into round)
+    [saved] round 1 client 3 (03:26, 15.0 min into round)
+  R  1/15  clients=[0, 3]  val_loss=3.0692 val_acc=0.5326 val_f1=0.2476  ε=1.114  ** BEST **  [15.0 min  ETA=3:30:33]
+    [saved] round 2 client 3 (03:28, 1.6 min into round)
+    [saved] round 2 client 4 (03:48, 22.2 min into round)
+  R  2/15  clients=[3, 4]  val_loss=0.3360 val_acc=0.9440 val_f1=0.6003  ε=1.195  ** BEST **  [22.2 min  ETA=4:48:58]
+    [saved] round 3 client 0 (04:01, 13.1 min into round)
+    [saved] round 3 client 1 (04:10, 21.4 min into round)
+  R  3/15  clients=[0, 1]  val_loss=2.7549 val_acc=0.7428 val_f1=0.4232  ε=1.195  [21.5 min  ETA=4:17:35]
+    [saved] round 4 client 2 (04:20, 9.9 min into round)
+    [saved] round 4 client 3 (04:21, 11.5 min into round)
+  R  4/15  clients=[2, 3]  val_loss=0.7575 val_acc=0.8995 val_f1=0.5362  ε=1.267  [11.5 min  ETA=2:06:18]
+    [saved] round 5 client 0 (04:34, 13.1 min into round)
+    [saved] round 5 client 2 (04:44, 22.8 min into round)
+  R  5/15  clients=[0, 2]  val_loss=1.6975 val_acc=0.8128 val_f1=0.4843  ε=1.267  [22.8 min  ETA=3:48:28]
+    [saved] round 6 client 0 (04:57, 13.0 min into round)
+    [saved] round 6 client 3 (04:59, 14.6 min into round)
+  R  6/15  clients=[0, 3]  val_loss=3.1364 val_acc=0.7308 val_f1=0.4232  ε=1.335  [14.6 min  ETA=2:11:42]
+    [saved] round 7 client 0 (05:12, 13.0 min into round)
+    [saved] round 7 client 2 (05:21, 22.7 min into round)
+  R  7/15  clients=[0, 2]  val_loss=1.9132 val_acc=0.7852 val_f1=0.4670  ε=1.335  [22.8 min  ETA=3:02:12]
+    [saved] round 8 client 3 (05:23, 1.6 min into round)
+    [saved] round 8 client 4 (05:43, 22.1 min into round)
+  R  8/15  clients=[3, 4]  val_loss=0.4578 val_acc=0.9429 val_f1=0.6508  ε=1.400  ** BEST **  [22.1 min  ETA=2:34:38]
+    [saved] round 9 client 3 (05:45, 1.6 min into round)
+    [saved] round 9 client 4 (06:06, 22.3 min into round)
+  R  9/15  clients=[3, 4]  val_loss=0.3789 val_acc=0.9531 val_f1=0.6973  ε=1.464  ** BEST **  [22.4 min  ETA=2:14:07]
+    [saved] round 10 client 0 (06:19, 13.4 min into round)
+    [saved] round 10 client 2 (06:29, 23.3 min into round)
+  R 10/15  clients=[0, 2]  val_loss=1.5705 val_acc=0.8280 val_f1=0.4984  ε=1.464  [23.4 min  ETA=1:56:51]
+    [saved] round 11 client 2 (06:39, 10.1 min into round)
+    [saved] round 11 client 4 (07:00, 30.8 min into round)
+  R 11/15  clients=[2, 4]  val_loss=1.7473 val_acc=0.8918 val_f1=0.6554  ε=1.464  [30.8 min  ETA=2:03:18]
+    [saved] round 12 client 0 (07:13, 13.4 min into round)
+    [saved] round 12 client 2 (07:24, 23.5 min into round)
+  R 12/15  clients=[0, 2]  val_loss=3.0479 val_acc=0.7773 val_f1=0.4429  ε=1.464  [23.5 min  ETA=1:10:29]
+    [saved] round 13 client 0 (07:37, 13.4 min into round)
+
+######## 2026-12-22T08:09:35  pid 8836  --root C:\IDS\tierC_package --variant lite --seed 42
+[SETUP] versions: {"python": "3.12.10", "platform": "Windows-11-10.0.26300-SP0", "torch": "2.14.1+cu130", "cuda": "13.0", "gpu": "NVIDIA GeForce RTX 3060", "numpy": "2.5.5", "sklearn": "1.10.0", "opacus": "1.6.0", "pandas": "3.1.2"}
+[SKIP] rob_botiot_dpoff_none_0_lite_s42: already finished
+[SKIP] rob_botiot_dpoff_label_flip_1_lite_s42: already finished
+[SKIP] rob_botiot_dpon_label_flip_1_lite_s42: already finished
+[botiot] 5 clients | val=366,852 test=366,853 input_dim=14 classes=5
+
+====================================================================
+rob_botiot_dpon_none_0_lite_s42   DP=ON  attack=none  malicious=none (0/5 = 0 %)
+benign class = 'Normal' (index 2)
+====================================================================
+  [DP] ε=2.0 δ=1e-05 noise_mult=0.8936 steps=12390
+  [DP] effective per-example noise σC/B=1.745e-03
+  [RESUME] from round 13/15, clients already done in it: [0], accountant entries 25
+
+######## 2026-12-22T09:11:29  pid 8932  --root C:\IDS\tierC_package --variant lite --seed 42
+[SETUP] versions: {"python": "3.12.10", "platform": "Windows-11-10.0.26300-SP0", "torch": "2.14.1+cu130", "cuda": "13.0", "gpu": "NVIDIA GeForce RTX 3060", "numpy": "2.5.5", "sklearn": "1.10.0", "opacus": "1.6.0", "pandas": "3.1.2"}
+[SKIP] rob_botiot_dpoff_none_0_lite_s42: already finished
+[SKIP] rob_botiot_dpoff_label_flip_1_lite_s42: already finished
+[SKIP] rob_botiot_dpon_label_flip_1_lite_s42: already finished
+[botiot] 5 clients | val=366,852 test=366,853 input_dim=14 classes=5
+
+====================================================================
+rob_botiot_dpon_none_0_lite_s42   DP=ON  attack=none  malicious=none (0/5 = 0 %)
+benign class = 'Normal' (index 2)
+====================================================================
+  [DP] ε=2.0 δ=1e-05 noise_mult=0.8936 steps=12390
+  [DP] effective per-example noise σC/B=1.745e-03
+  [RESUME] from round 13/15, clients already done in it: [0], accountant entries 25
+
+######## 2026-12-22T09:35:21  pid 3392  --root C:\IDS\tierC_package --variant lite --seed 42
+[SETUP] versions: {"python": "3.12.10", "platform": "Windows-11-10.0.26300-SP0", "torch": "2.14.1+cu130", "cuda": "13.0", "gpu": "NVIDIA GeForce RTX 3060", "numpy": "2.5.5", "sklearn": "1.10.0", "opacus": "1.6.0", "pandas": "3.1.2"}
+[SKIP] rob_botiot_dpoff_none_0_lite_s42: already finished
+[SKIP] rob_botiot_dpoff_label_flip_1_lite_s42: already finished
+[SKIP] rob_botiot_dpon_label_flip_1_lite_s42: already finished
+[botiot] 5 clients | val=366,852 test=366,853 input_dim=14 classes=5
+
+====================================================================
+rob_botiot_dpon_none_0_lite_s42   DP=ON  attack=none  malicious=none (0/5 = 0 %)
+benign class = 'Normal' (index 2)
+====================================================================
+  [DP] ε=2.0 δ=1e-05 noise_mult=0.8936 steps=12390
+  [DP] effective per-example noise σC/B=1.745e-03
+  [RESUME] from round 13/15, clients already done in it: [0], accountant entries 25
+    [saved] round 13 client 4 (09:55, 20.5 min into round)
+  R 13/15  clients=[0, 4]  val_loss=1.4992 val_acc=0.8687 val_f1=0.7363  ε=1.464  ** BEST **  [20.5 min  ETA=0:40:59]
+    [saved] round 14 client 0 (10:09, 13.4 min into round)
+    [saved] round 14 client 2 (10:19, 23.3 min into round)
+  R 14/15  clients=[0, 2]  val_loss=1.3261 val_acc=0.8285 val_f1=0.4823  ε=1.464  [23.3 min  ETA=0:23:18]
+    [saved] round 15 client 0 (10:32, 13.1 min into round)
+    [saved] round 15 client 1 (10:40, 21.6 min into round)
+  R 15/15  clients=[0, 1]  val_loss=2.7058 val_acc=0.8195 val_f1=0.5075  ε=1.464  [21.6 min  ETA=0:00:00]
+[RECORD] rob_botiot_dpon_none_0_lite_s42  Acc=86.81%  MacroF1=69.16%  ASR=0.02%  Kappa=0.7504  MCC=0.7508
+[DONE] all 4 runs of lite seed 42 are finished.
+
+######## 2026-12-22T15:29:54  pid 12556  --root C:\IDS\tierC_package --variant lite --seed 42
+[SETUP] versions: {"python": "3.12.10", "platform": "Windows-11-10.0.26300-SP0", "torch": "2.14.1+cu130", "cuda": "13.0", "gpu": "NVIDIA GeForce RTX 3060", "numpy": "2.5.5", "sklearn": "1.10.0", "opacus": "1.6.0", "pandas": "3.1.2"}
+[SKIP] rob_botiot_dpoff_none_0_lite_s42: already finished
+[SKIP] rob_botiot_dpoff_label_flip_1_lite_s42: already finished
+[SKIP] rob_botiot_dpon_label_flip_1_lite_s42: already finished
+[SKIP] rob_botiot_dpon_none_0_lite_s42: already finished
+[DONE] all 4 runs of lite seed 42 are finished.
+
+######## 2026-12-23T01:57:04  pid 2748  --root C:\IDS\tierC_package --variant lite --seed 42
+[SETUP] versions: {"python": "3.12.10", "platform": "Windows-11-10.0.26300-SP0", "torch": "2.14.1+cu130", "cuda": "13.0", "gpu": "NVIDIA GeForce RTX 3060", "numpy": "2.5.5", "sklearn": "1.10.0", "opacus": "1.6.0", "pandas": "3.1.2"}
+[SKIP] rob_botiot_dpoff_none_0_lite_s42: already finished
+[SKIP] rob_botiot_dpoff_label_flip_1_lite_s42: already finished
+[SKIP] rob_botiot_dpon_label_flip_1_lite_s42: already finished
+[SKIP] rob_botiot_dpon_none_0_lite_s42: already finished
+[DONE] all 4 runs of lite seed 42 are finished.
+
+######## 2026-12-23T15:49:55  pid 11200  --root C:\IDS\tierC_package --variant lite --seed 42
+[SETUP] versions: {"python": "3.12.10", "platform": "Windows-11-10.0.26300-SP0", "torch": "2.14.1+cu130", "cuda": "13.0", "gpu": "NVIDIA GeForce RTX 3060", "numpy": "2.5.5", "sklearn": "1.10.0", "opacus": "1.6.0", "pandas": "3.1.2"}
+[SKIP] rob_botiot_dpoff_none_0_lite_s42: already finished
+[SKIP] rob_botiot_dpoff_label_flip_1_lite_s42: already finished
+[SKIP] rob_botiot_dpon_label_flip_1_lite_s42: already finished
+[SKIP] rob_botiot_dpon_none_0_lite_s42: already finished
+[DONE] all 4 runs of lite seed 42 are finished.

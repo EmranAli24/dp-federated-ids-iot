@@ -1,0 +1,11 @@
+{
+  "config.json": "7ab73434955c831a77e4fd1ce753660b",
+  "lib/fl_ids_lib.py": "27904a9228e40228f0d24c5326ca90be",
+  "processed/botiot/client_0.npz": "b61474ce4dbc413df254a38da5b406a6",
+  "processed/botiot/client_1.npz": "a8fd0bd5ba7488f5dccbb0cf58496609",
+  "processed/botiot/client_2.npz": "cb79a58d8c28c4c16a9f0f55ee177ff0",
+  "processed/botiot/client_3.npz": "64b1708377094bd7023740990969308f",
+  "processed/botiot/client_4.npz": "4e5e0e0fca61e2a56cb67174f95d139e",
+  "processed/botiot/val_test.npz": "3fad1b82a59c48b674526b7e715f4d5a",
+  "processed/botiot/meta.json": "3b19171d4433c8e5d27d488600789b8f"
+}

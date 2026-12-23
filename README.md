@@ -44,6 +44,19 @@ scaler to `processed/` (seed 42). `processed/*/meta.json` here lets you check th
   Their models are in `checkpoints/tierB/`, their metrics in `outputs/revision_tierB/`, and the fp32
   re-evaluation (metrics, confusion matrices, confidence intervals, predictions) in
   `outputs/revision_tierB/rescored/`.
+* `tierC/` (experiment E13): the clean control and 20% label flipping (attacker = client 0), each with
+  and without DP (epsilon* = 2, delta = 1e-5, noise multiplier 0.8936, 12,390 DP steps), repeated over
+  seeds 42, 43 and 44 with a reduced budget of 15 rounds x 2 local epochs. Within a seed the four runs
+  start from the same initial weights. `tierC_run.py` is generated from `notebooks/05_robustness.ipynb`
+  by `build/build_tierC.py`; it checkpoints after every client and resumes after a power cut
+  (`build/test_killresume.py`). The runs were trained and scored in fp32 (TF32 off) on an NVIDIA
+  GeForce RTX 3060 with Python 3.12.10, PyTorch 2.14.1+cu130 and Opacus 1.6.0
+  (`outputs/revision_tierC/versions_lite_s*.json`). Metrics with bootstrap confidence intervals and
+  confusion matrices are in `outputs/revision_tierC/*_metrics.json`, test-set predictions in
+  `*_preds.npz`, the run logs in `outputs/revision_tierC/logs/` and the final checkpoints in
+  `checkpoints/tierC/`. The logs record interruptions of the training PC (a planned power-cut
+  test, restarts, shutdowns and crashes); every interrupted run resumed from its last checkpoint
+  (`[RESUME]` lines, with its privacy accountant state), and none was started over.
 * `duplicate_labels_check.py`: for every test row that also occurs in a training shard, checks whether
   the training set holds the same label, another label, or several labels for that feature vector.
 
