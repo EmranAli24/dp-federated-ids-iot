@@ -57,6 +57,9 @@ scaler to `processed/` (seed 42). `processed/*/meta.json` here lets you check th
   `checkpoints/tierC/`. The logs record interruptions of the training PC (a planned power-cut
   test, restarts, shutdowns and crashes); every interrupted run resumed from its last checkpoint
   (`[RESUME]` lines, with its privacy accountant state), and none was started over.
+  `admin_setup.ps1` registers a boot-time scheduled task that runs `run_worker.ps1` as the current
+  user; it was written for a single-user training PC. If you reuse it, install the folder where
+  other accounts cannot write (or restrict its ACL first), and remove the task when the runs end.
 * `duplicate_labels_check.py`: for every test row that also occurs in a training shard, checks whether
   the training set holds the same label, another label, or several labels for that feature vector.
 
