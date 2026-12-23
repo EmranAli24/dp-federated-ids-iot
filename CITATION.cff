@@ -3,6 +3,8 @@ message: "If you use this code or these results, please cite the article and thi
 title: "Code and results: Privacy-preserving intrusion detection in IoT networks using differentially private federated learning and robustness to poisoning attacks"
 type: software
 license: MIT
+doi: 10.5281/zenodo.25566669
+repository-code: "https://github.com/EmranAli24/dp-federated-ids-iot"
 authors:
   - family-names: "Emon"
     given-names: "Abdullah"

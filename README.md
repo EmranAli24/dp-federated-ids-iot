@@ -1,6 +1,9 @@
 # Privacy-preserving intrusion detection in IoT networks using differentially private federated learning and robustness to poisoning attacks
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25566669.svg)](https://doi.org/10.5281/zenodo.25566669)
+
 Code and results for the article above (PLOS ONE, manuscript PONE-D-26-52909, under revision).
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25566669
 The model is an attention-enhanced BiLSTM-CNN (AttBiLSTM-CNN) for multi-class intrusion detection.
 It is trained centrally, with FedAvg and FedProx over five non-IID clients, with record-level DP-SGD
 inside each client (Opacus, RDP accounting), and under label-flipping and update-boosting attacks,
@@ -113,4 +116,5 @@ the job scripts of the training computer) are not included.
 Code: MIT (see `LICENSE`). Results, metrics, predictions and checkpoints: CC BY 4.0.
 
 ## Citation
-See `CITATION.cff`. Please cite the article and this archive.
+Please cite the article and this archive: https://doi.org/10.5281/zenodo.25566669 (the DOI always resolves to the
+latest version). The author list and metadata are in `CITATION.cff`.
