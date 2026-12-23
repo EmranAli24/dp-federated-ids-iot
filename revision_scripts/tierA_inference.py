@@ -1,29 +1,26 @@
-"""Tier A -- inference only, NO training (PONE-D-26-52909 revision).
+"""Full-precision re-evaluation of every saved model (no training).
 
-Run in Colab on the COPY of the Drive folder (never on the original):
-    from google.colab import drive; drive.mount('/content/drive')
-    !python /content/drive/MyDrive/IDS_Research_revision/revision_scripts/tierA_inference.py --timing-only
-    # read the projected time, then:
-    !python /content/drive/MyDrive/IDS_Research_revision/revision_scripts/tierA_inference.py
+Usage:
+    python tierA_inference.py --root <project_dir> --timing-only   # open every checkpoint, time one model
+    python tierA_inference.py --root <project_dir>                 # the 47 reported runs (E1-E8)
+    python tierA_inference.py --root <project_dir> --tierB         # the runs of E9-E12
 
-What it does (all on the saved checkpoints, fp32, no autocast):
-  1. Prints the exact package versions of THIS runtime (for the Methods line;
-     note: the training runtime may have differed -- see the notebook outputs).
-  2. Times one model on 20,000 test rows and projects the whole run.
-  3. For every run (central, FedAvg/FedProx, DP sweep, ablation, robustness):
-       - test-set predictions, saved to outputs/revision_tierA/preds/<run>.npz
-         (these are the "predictions" to deposit with the code);
-       - accuracy, macro-F1, weighted-F1, kappa, MCC, per-class P/R/F1;
-       - the confusion matrix with COUNTS;
-       - 95% bootstrap CIs (B=2000) for macro-F1 and per-class P/R/F1.
-         The bootstrap resamples the confusion-matrix cells from a multinomial,
-         which is equivalent to resampling test rows because every metric here
-         depends only on the confusion matrix.
-  4. Train/test exact-duplicate count per dataset, and every metric re-scored on
-     the de-duplicated test set (test rows that also occur in a training shard
-     are removed).
-Outputs: outputs/revision_tierA/{versions.json, timing.txt, metrics_all.json,
-         metrics_all.csv, duplicates.json, preds/*.npz}
+All evaluation is on the saved checkpoints in fp32, without autocast and with TF32 disabled.
+  1. Records the package versions of the evaluation runtime (versions.json).
+  2. Times one model on 20,000 test rows and checks that every checkpoint loads into a known
+     architecture with a strict key and shape match.
+  3. For every run (centralised, FedAvg/FedProx, DP sweep, ablation, robustness):
+       - test-set predictions, saved to <out>/preds/<run>.npz;
+       - accuracy, macro-F1, weighted-F1, Cohen's kappa, MCC and per-class precision/recall/F1;
+       - the confusion matrix with counts;
+       - 95% bootstrap confidence intervals (B = 2000) for macro-F1 and per-class
+         precision/recall/F1. The bootstrap draws the confusion-matrix cells from a multinomial,
+         which is equivalent to resampling test rows because every metric depends only on the
+         confusion matrix.
+  4. Counts exact train/test duplicates per dataset and re-scores every model on the
+     de-duplicated test set (test rows that also occur in a training shard are removed).
+Outputs (outputs/revision_tierA/, or outputs/revision_tierB/rescored/ with --tierB):
+    versions.json, timing.txt, metrics_all.json, metrics_all.csv, duplicates.json, preds/*.npz
 """
 import argparse, glob, json, os, platform, sys, time
 import numpy as np
@@ -36,15 +33,15 @@ ap.add_argument('--timing-only', action='store_true')
 ap.add_argument('--boot', type=int, default=2000)
 ap.add_argument('--eval-bs', type=int, default=8192)
 ap.add_argument('--tierB', action='store_true',
-                help='re-score the Tier B models in checkpoints/tierB/ instead of the 47 reported runs')
+                help='re-score the models of E9-E12 (checkpoints/tierB/) instead of the 47 reported runs')
 args = ap.parse_args()
 
 ROOT = args.root
-assert not ROOT.rstrip('/').endswith('/IDS_Research'), 'Run on the COPY, not the original folder.'
+assert not ROOT.rstrip('/').endswith('/IDS_Research'), \
+    'Point --root at a working copy of the project folder, not at the original.'
 
-# Opacus is needed to rebuild the DP / robustness models (DPLSTM). Colab does not ship it.
-# Install the version the original runs used (NB04/NB05 printed "Opacus : 1.6.0") into
-# THIS interpreter (sys.executable), so a `!pip` that points at another Python cannot miss.
+# Opacus is needed to rebuild the DP and robustness models (DPLSTM). If it is missing, the
+# version used for training (1.6.0, as printed by NB04/NB05) is installed into this interpreter.
 OPACUS_VERSION = '1.6.0'
 try:
     import opacus  # noqa: F401
@@ -151,15 +148,15 @@ def load_model(sd, input_dim, num_classes, family):
 
 
 def find_runs_tierB():
-    """(tag, dataset, path, key, family) for the Tier B runs (checkpoints/tierB/)."""
+    """(tag, dataset, path, key, family) for the runs of E9-E12 (checkpoints/tierB/)."""
     B, runs = f'{CKPT}/tierB', []
-    for p in sorted(glob.glob(f'{B}/federated_*_model.pt')):          # B1 (NB03 format)
+    for p in sorted(glob.glob(f'{B}/federated_*_model.pt')):          # E9  (NB03 format)
         runs.append((os.path.basename(p)[:-9], 'botiot', p, 'model_state_dict', 'plain'))
-    for p in sorted(glob.glob(f'{B}/smoteabl_*_model.pt')):           # B2 (NB06 format, bare)
+    for p in sorted(glob.glob(f'{B}/smoteabl_*_model.pt')):           # E10 (NB06 format, bare)
         runs.append((os.path.basename(p)[:-9], 'botiot', p, None, 'abl_full'))
-    for p in sorted(glob.glob(f'{B}/rob_*_bounded_checkpoint.pt')):   # B3 (NB05 format)
+    for p in sorted(glob.glob(f'{B}/rob_*_bounded_checkpoint.pt')):   # E11 (NB05 format)
         runs.append((os.path.basename(p)[:-14], 'botiot', p, 'best_state', 'dp'))
-    for p in sorted(glob.glob(f'{B}/dpsens_*_model.pt')):             # B4 (NB04 format)
+    for p in sorted(glob.glob(f'{B}/dpsens_*_model.pt')):             # E12 (NB04 format)
         runs.append((os.path.basename(p)[:-9], 'botiot', p, 'model_state_dict', 'dp'))
     return runs
 
@@ -295,7 +292,7 @@ for tag, ds, path, key, fam in runs:
         bad.append(tag); print(f'  [FAIL] {tag}: {type(e).__name__}: {e}')
 print(f'CHECKPOINTS: {len(runs) - len(bad)}/{len(runs)} open correctly' + (f'; FAILED: {bad}' if bad else ''))
 if bad:
-    sys.exit('Fix the failed checkpoints before the full run (tell Claude).')
+    sys.exit('Some checkpoints did not load; see the [FAIL] lines above.')
 if args.timing_only:
     sys.exit(0)
 
@@ -344,6 +341,6 @@ with open(f'{OUT}/metrics_all.csv', 'w') as fh:
         fh.write(f'{t},{r["dataset"]},{r["architecture"]},{r["accuracy"]:.6f},{r["macro_f1"]:.6f},{lo:.6f},{hi:.6f},'
                  f'{r["weighted_f1"]:.6f},{r["cohen_kappa"]:.6f},{r["mcc"]:.6f},{r["dedup"]["n_test"]},{r["dedup"]["macro_f1"]:.6f}\n')
 if args.tierB:
-    print('Tier B: compare B1 with federated_botiot_* (seed 42), B2 with abl_botiot_full_s42-44, '
-          'B3 with rob_botiot_dpoff_*, B4 among themselves (short schedule).')
-print(f'\nDone. Results in {OUT}/  -- check: central/federated rows must equal outputs/backfill_*_metrics.json')
+    print('References: E9 against federated_botiot_* (seed 42), E10 against abl_botiot_full_s42-44, '
+          'E11 against rob_botiot_dpoff_*; E12 runs are compared among themselves (short schedule).')
+print(f'\nDone. Results in {OUT}/  (centralised and federated rows equal outputs/backfill_*_metrics.json)')

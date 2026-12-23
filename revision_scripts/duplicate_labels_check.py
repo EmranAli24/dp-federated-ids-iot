@@ -1,20 +1,19 @@
 # =============================================================================
-# Duplicate-label check (PONE-D-26-52909 revision, after Tier A). CPU only, ~minutes.
+# Label check of the exact train/test duplicates (no model, CPU only).
 #
-# Tier A found that 90,398 of 165,000 N-BaIoT test rows (54.8%) occur exactly in
-# the training shards. This script answers WHY, without any model:
-#   1. For every test row that also occurs in training: does the training set hold
-#      the SAME label, a DIFFERENT label, or BOTH (one feature vector, several classes)?
-#   2. How many identical feature vectors carry more than one label in training
-#      (irreducible confusion: no classifier can separate them)?
-#   3. A "lookup ceiling": predict each duplicated test row by the majority training
-#      label of its feature vector -> best accuracy any model can reach on those rows.
-#   4. Per-class row counts left after removing the duplicates (is the de-duplicated
-#      macro-F1 stable?).
-# Reads processed/<ds>/client_*.npz and val_test.npz (the same files Tier A used).
-# Writes ONLY outputs/revision_tierA/duplicates_labels.json (new file, nothing overwritten).
+# 90,398 of the 165,000 N-BaIoT test rows (54.8%) occur exactly in the training shards
+# (tierA_inference.py, duplicates.json). For both datasets this script reports:
+#   1. for every test row that also occurs in training, whether the training set holds
+#      the same label, a different label, or several labels for that feature vector;
+#   2. how many identical feature vectors carry more than one label in training
+#      (records that no classifier can separate);
+#   3. a lookup ceiling: each duplicated test row predicted by the majority training
+#      label of its feature vector, i.e. the best accuracy any model can reach on them;
+#   4. the per-class row counts left after removing the duplicates.
+# Reads processed/<ds>/client_*.npz and val_test.npz.
+# Writes outputs/revision_tierA/duplicates_labels.json.
 #
-# Colab:  !python /content/drive/MyDrive/IDS_Research_revision/revision_scripts/duplicate_labels_check.py
+# Usage:  python duplicate_labels_check.py --root <project_dir> [--datasets nbaiot,botiot]
 # =============================================================================
 import argparse, json, os
 import numpy as np
@@ -25,7 +24,8 @@ ap.add_argument('--root', default='/content/drive/MyDrive/IDS_Research_revision'
 ap.add_argument('--datasets', default='nbaiot,botiot')
 args = ap.parse_args()
 ROOT = args.root
-assert not ROOT.rstrip('/').endswith('/IDS_Research'), 'Run on the COPY, not the original folder.'
+assert not ROOT.rstrip('/').endswith('/IDS_Research'), \
+    'Point --root at a working copy of the project folder, not at the original.'
 PROC, OUT = f'{ROOT}/processed', f'{ROOT}/outputs/revision_tierA'
 os.makedirs(OUT, exist_ok=True)
 OUT_FILE = f'{OUT}/duplicates_labels.json'
@@ -104,4 +104,4 @@ for ds in [d.strip() for d in args.datasets.split(',') if d.strip()]:
     for k, v in r['per_class'].items():
         print(f'   {k:18s} {v}')
 json.dump(results, open(OUT_FILE, 'w'), indent=2)
-print(f'\nDone. Wrote {OUT_FILE}. Send this whole output to Claude.')
+print(f'\nDone. Wrote {OUT_FILE}.')

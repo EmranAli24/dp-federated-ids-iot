@@ -1,16 +1,16 @@
-"""Tier B2 data: training sets for the SMOTE ablation (BoT-IoT). CPU only.
+"""Training sets of the oversampling ablation (E10, BoT-IoT). CPU only.
 
-Re-runs the BoT-IoT part of 01_preprocessing.ipynb up to the scaler, with the
-same code and seed, then writes two NEW training sets (originals untouched):
+Repeats the BoT-IoT part of 01_preprocessing.ipynb up to the scaler, with the same code
+and seed, and writes two additional training sets (the original files are not changed):
   processed/botiot/tierB/train_unbalanced.npz  arm a: no under-sampling, no SMOTE
-  processed/botiot/tierB/train_smote10x.npz    arm b: original under-sampling, then
+  processed/botiot/tierB/train_smote10x.npz    arm b: the original under-sampling, then
       SMOTE grows each minority class only to min(FACTOR x real count, majority)
   processed/botiot/tierB/b2_data_report.json   class counts and checks
 
-Safety check: the validation and test sets it produces must equal the saved
-processed/botiot/val_test.npz, otherwise the split is not the paper's and it stops.
+The validation and test sets it produces must equal the saved processed/botiot/val_test.npz;
+otherwise the split is not the one used in the article and the script stops.
 
-Colab:  !python /content/drive/MyDrive/IDS_Research_revision/revision_scripts/tierB/B2_prepare_data.py
+Usage:  python B2_prepare_data.py --root <project_dir> [--factor 10]
 """
 import argparse, glob, json, os
 from collections import Counter
@@ -25,7 +25,8 @@ ap.add_argument('--root', default='/content/drive/MyDrive/IDS_Research_revision'
 ap.add_argument('--factor', type=int, default=10, help='arm b: SMOTE up to FACTOR x real count')
 args = ap.parse_args()
 ROOT = args.root
-assert ROOT.rstrip('/').endswith('IDS_Research_revision'), 'Run on the COPY only.'
+assert ROOT.rstrip('/').endswith('IDS_Research_revision'), \
+    'Point --root at the working copy of the project folder (IDS_Research_revision).'
 
 CONFIG = json.load(open(f'{ROOT}/config.json'))
 SEED = CONFIG['RANDOM_SEED']
@@ -91,7 +92,7 @@ checks = {
     'X_test_close': bool(np.allclose(X_te, vt['X_test'], atol=1e-5)),
 }
 print('checks:', checks)
-assert all(checks.values()), 'Split differs from processed/botiot/val_test.npz: STOP and tell Claude.'
+assert all(checks.values()), 'The split differs from processed/botiot/val_test.npz.'
 
 # ---- Arm a: the scaled training split as it is --------------------------------
 before = Counter(y_tr.tolist())
@@ -133,5 +134,5 @@ report = {
 json.dump(report, open(f'{DST}/b2_data_report.json', 'w'), indent=2)
 print(json.dumps(report, indent=2))
 if len(y_tr) != 2934817:
-    print(f'[NOTE] train size {len(y_tr):,} differs from 2,934,817 (code_audit.md §5); tell Claude.')
-print('B2 data ready in', DST)
+    print(f'[NOTE] train size {len(y_tr):,} differs from the 2,934,817 records of the original split.')
+print('E10 training sets written to', DST)

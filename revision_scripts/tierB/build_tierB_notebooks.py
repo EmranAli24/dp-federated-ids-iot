@@ -1,16 +1,22 @@
-"""Build the Tier B notebooks from the ORIGINAL project notebooks (PONE-D-26-52909).
+"""Build the notebooks of experiments E9-E12 from the original project notebooks.
 
-Each Tier B notebook is a copy of the original notebook that produced the
-comparable result, with the smallest possible edits. Every edit is an exact,
-asserted text replacement, so a mismatch with the original code stops the build.
+Each notebook is a copy of the original notebook that produced the comparable result, with
+minimal edits. Every edit is an exact, asserted text replacement, so any mismatch with the
+original code stops the build.
 
-Shared safety edits (all four notebooks):
-  * ROOT -> My Drive/IDS_Research_revision (the copy, never the original);
-  * CKPT -> checkpoints/tierB, OUT -> outputs/revision_tierB: new folders, so no
-    original checkpoint, metric file or figure can be overwritten;
-  * outputs cleared; plotting cells dropped (Tier A re-scores every model).
+  B1_fedavg_fedprox_seeds.ipynb   E9   from 03_federated_learning.ipynb (E2)
+  B2_smote_ablation.ipynb         E10  from 06_experiment_runner.ipynb (E5)
+  B3_update_norm_bounding.ipynb   E11  from 05_robustness.ipynb (E7)
+  B4_dp_sensitivity.ipynb         E12  from 04_dp_and_adaptive_clipping.ipynb (E3)
 
-Usage:  python -I build_tierB_notebooks.py <notebooks_dir> <out_dir>
+Edits shared by all four notebooks:
+  * ROOT points to a working copy of the project folder (IDS_Research_revision);
+  * CKPT -> checkpoints/tierB and OUT -> outputs/revision_tierB, so no original checkpoint,
+    metric file or figure can be overwritten;
+  * outputs are cleared and plotting cells dropped (tierA_inference.py --tierB re-scores
+    every model).
+
+Usage:  python build_tierB_notebooks.py <notebooks_dir> <out_dir>
 """
 import copy, json, re, sys
 from pathlib import Path
@@ -37,15 +43,15 @@ def edit(src, old, new, count=1):
 
 def common_setup(src):
     src = edit(src, "ROOT = '/content/drive/MyDrive/IDS_Research'\n",
-               "ROOT = '/content/drive/MyDrive/IDS_Research_revision'   # Tier B: the COPY, never the original\n")
+               "ROOT = '/content/drive/MyDrive/IDS_Research_revision'   # working copy of the project folder\n")
     src, n1 = re.subn(r"CKPT\s*=\s*f'\{ROOT\}/checkpoints'",
-                      "CKPT   = f'{ROOT}/checkpoints/tierB'        # Tier B: own folder, originals untouched", src)
+                      "CKPT   = f'{ROOT}/checkpoints/tierB'        # separate folder: originals never overwritten", src)
     src, n2 = re.subn(r"OUT\s*=\s*f'\{ROOT\}/outputs'",
-                      "OUT    = f'{ROOT}/outputs/revision_tierB'   # Tier B: own folder", src)
+                      "OUT    = f'{ROOT}/outputs/revision_tierB'   # separate folder", src)
     assert n1 == 1 and n2 == 1, (n1, n2)
     src = edit(src, "CONFIG = json.load(open(f'{ROOT}/config.json'))\n",
                "CONFIG = json.load(open(f'{ROOT}/config.json'))\n"
-               "assert ROOT.rstrip('/').endswith('IDS_Research_revision'), 'Run on the COPY only.'\n")
+               "assert ROOT.rstrip('/').endswith('IDS_Research_revision'), 'ROOT must be the working copy (IDS_Research_revision).'\n")
     return src
 
 
@@ -71,10 +77,8 @@ def write(nb_src, cells, name):
     print('wrote', OUT_DIR / name, f'({len(cells)} cells)')
 
 
-AFTER_ROUND_1 = ("**After the first round/epoch prints, compare its time with the estimate above.** "
-                 "If it is far off (for example 3x), stop the cell and tell Claude. "
-                 "If the session disconnects, run all cells again: finished runs are skipped and "
-                 "an unfinished run resumes from its last saved round.")
+AFTER_ROUND_1 = ("**Resuming:** if the session is interrupted, run all cells again. Finished runs "
+                 "are skipped and an unfinished run resumes from its last saved round.")
 
 # =============================================================================
 # B1: FedAvg / FedProx with seeds 43 and 44 (copy of NB03)
@@ -83,14 +87,14 @@ nb = load('03_federated_learning.ipynb')
 s2 = common_setup(cell_src(nb, 2))
 s2 = edit(s2, "USE_AMP = bool(CONFIG.get('USE_AMP', True)) and DEVICE.type == 'cuda' \\\n"
               "          and torch.cuda.is_bf16_supported()\n",
-          "# Tier B: bf16 only where it is NATIVE (compute capability >= 8: A100, L4).\n"
-          "# On a T4, is_bf16_supported() can be True while bf16 is EMULATED, which NB 06\n"
-          "# measured at ~40x slower than fp32. Same rule as NB 06.\n"
+          "# bf16 only where it is native (compute capability >= 8, e.g. A100, L4). On a T4,\n"
+          "# is_bf16_supported() can be True while bf16 is emulated (about 40x slower than\n"
+          "# fp32 in NB 06). Same rule as NB 06.\n"
           "_CAP = torch.cuda.get_device_capability() if DEVICE.type == 'cuda' else (0, 0)\n"
           "USE_AMP = bool(CONFIG.get('USE_AMP', True)) and DEVICE.type == 'cuda' \\\n"
           "          and _CAP[0] >= 8 and torch.cuda.is_bf16_supported()\n")
 s8 = edit(cell_src(nb, 8), "federated_{ds_name}_{aggregation}_", "federated_{ds_name}_{aggregation}_s{SEED}_", count=4)
-b1_run = '''# ---- Tier B1 runs: BoT-IoT only, seeds 43 and 44 (seed 42 = the submitted E2 runs) ----
+b1_run = '''# ---- E9 runs: BoT-IoT, seeds 43 and 44 (seed 42 is the original E2 run) ----
 from sklearn.metrics import classification_report
 B1_RUNS = [(43, 'fedavg'), (43, 'fedprox'), (44, 'fedavg'), (44, 'fedprox')]
 
@@ -104,7 +108,7 @@ for SEED, _agg in B1_RUNS:
     torch.manual_seed(SEED); np.random.seed(SEED)
     if DEVICE.type == 'cuda':
         torch.cuda.manual_seed_all(SEED)
-    print(f'\\n{"#" * 65}\\n# B1  {_tag}\\n{"#" * 65}')
+    print(f'\\n{"#" * 65}\\n# E9  {_tag}\\n{"#" * 65}')
     _r = train_federated('botiot')
     # _r = (model, history, metrics, meta, X_val, y_val, X_test, y_test, y_pred_test)
     print(classification_report(_r[7], _r[8], target_names=_r[3]['class_names'],
@@ -112,16 +116,15 @@ for SEED, _agg in B1_RUNS:
     del _r; gc.collect()
     if DEVICE.type == 'cuda':
         torch.cuda.empty_cache()
-print('B1 finished. Results:', OUT)
+print('E9 finished. Results:', OUT)
 '''
 write(nb, [
-    md("# Tier B1: FedAvg and FedProx with seeds 43 and 44 (BoT-IoT)\n\n"
-       "Copy of `03_federated_learning.ipynb` (experiment E2), built by `build_tierB_notebooks.py`. "
-       "Same data split, model, 60 rounds x 5 local epochs, batch 256, selection by validation loss. "
-       "Only the training seed changes (43, 44); the seed-42 runs are the submitted ones.\n\n"
-       "**Runtime:** L4 GPU (bf16 is native there, as on the A100 used for E2). On a T4 this notebook "
-       "runs in fp32 instead (the emulated-bf16 path is switched off).\n\n"
-       "**Estimate:** 4 runs, about 17-34 T4-hours in total (each round prints its time and an ETA).\n\n"
+    md("# E9: FedAvg and FedProx with seeds 43 and 44 (BoT-IoT)\n\n"
+       "Derived from `notebooks/03_federated_learning.ipynb` (E2) by `build_tierB_notebooks.py`. "
+       "Same data split, model, 60 rounds x 5 local epochs, batch size 256 and model selection by "
+       "validation loss; only the training seed changes (43, 44). Seed 42 is the original E2 run.\n\n"
+       "Mixed precision (bf16) is used only on GPUs with native bf16 support (compute capability >= 8, "
+       "like the A100 used for E2); on other GPUs the notebook trains in fp32.\n\n"
        "**Outputs:** `checkpoints/tierB/federated_botiot_<agg>_s<seed>_*`, "
        "`outputs/revision_tierB/federated_botiot_<agg>_s<seed>_metrics.json`.\n\n" + AFTER_ROUND_1),
     code(s2), code(cell_src(nb, 4)), code(cell_src(nb, 6)), code(s8), code(b1_run),
@@ -133,10 +136,10 @@ write(nb, [
 nb = load('06_experiment_runner.ipynb')
 s2 = common_setup(cell_src(nb, 2))
 s2 = edit(s2, "ABL_VARIANTS = ['full', 'no_attention', 'no_cnn', 'no_bilstm', 'unidirectional']",
-          "ABL_VARIANTS = ['full']   # Tier B2: only the proposed model; arms differ in the TRAINING data\n"
+          "ABL_VARIANTS = ['full']   # E10: only the proposed model; the arms differ in the training data\n"
           "B2_ARMS      = ['a', 'b']  # a = no resampling + class-weighted loss; b = reduced SMOTE (B2_prepare_data.py)\n"
           "B2_ARM       = None")
-s6 = '''# ---- Tier B2 data: validation/test exactly as in every other experiment ------
+s6 = '''# ---- E10 data: validation and test sets as in every other experiment ---------
 # The training set of each arm comes from B2_prepare_data.py (run it first, on CPU).
 _vt   = np.load(f'{PROC}/{ABL_DATASET}/val_test.npz')
 X_VA, Y_VA = _vt['X_val'].astype(np.float32),  _vt['y_val'].astype(np.int64)
@@ -179,7 +182,7 @@ def load_arm(arm):
     X_TR_T, Y_TR_T, TRAIN_ON_GPU = to_device_if_fits(X_TR, Y_TR, f'train arm {arm}')
     N_TRAIN = len(Y_TR)
     STEPS_PER_EPOCH = (N_TRAIN + ABL_BATCH - 1) // ABL_BATCH
-    print(f'[B2 arm {arm}] train={N_TRAIN:,}  per class={dict(zip(CLASS_NAMES, counts.tolist()))}')
+    print(f'[E10 arm {arm}] train={N_TRAIN:,}  per class={dict(zip(CLASS_NAMES, counts.tolist()))}')
     if CLASS_WEIGHTS is not None:
         print('            class weights=', dict(zip(CLASS_NAMES, np.round(CLASS_WEIGHTS, 3).tolist())))
     print(f'            {STEPS_PER_EPOCH:,} steps/epoch at batch {ABL_BATCH}')
@@ -190,13 +193,13 @@ print(f'val={len(Y_VA):,}  test={len(Y_TE):,}  (same split as all experiments)')
 '''
 s10 = cell_src(nb, 10)
 s10 = edit(s10, "tag         = f'abl_{ds_name}_{variant}_s{seed}'",
-           "tag         = f'smoteabl_{ds_name}_{B2_ARM}_s{seed}'   # Tier B2")
+           "tag         = f'smoteabl_{ds_name}_{B2_ARM}_s{seed}'   # E10")
 s10 = edit(s10, "    criterion = nn.CrossEntropyLoss()\n",
-           "    criterion = nn.CrossEntropyLoss(   # Tier B2: class-weighted in arm a only\n"
+           "    criterion = nn.CrossEntropyLoss(   # E10: class-weighted in arm a only\n"
            "        weight=None if CLASS_WEIGHTS is None else torch.tensor(CLASS_WEIGHTS, device=DEVICE))\n")
 s10 = edit(s10, "'dataset': ds_name, 'variant': variant, 'seed': seed,",
            "'dataset': ds_name, 'variant': variant, 'arm': B2_ARM, 'seed': seed,")
-b2_run = '''# ---- Tier B2 runs: 2 arms x seeds 42, 43, 44 --------------------------------
+b2_run = '''# ---- E10 runs: 2 arms x seeds 42, 43, 44 -------------------------------------
 # Reference: the E5 'full' runs (abl_botiot_full_s42..s44), same loop on the full-SMOTE data.
 for _arm in B2_ARMS:
     _todo = [s for s in ABL_SEEDS
@@ -206,20 +209,18 @@ for _arm in B2_ARMS:
     load_arm(_arm)
     for _seed in _todo:
         train_one('full', _seed)
-print('B2 finished. Results:', OUT)
+print('E10 finished. Results:', OUT)
 '''
 write(nb, [
-    md("# Tier B2: SMOTE ablation (BoT-IoT, centralised, seeds 42-44)\n\n"
-       "Copy of `06_experiment_runner.ipynb` (experiment E5), built by `build_tierB_notebooks.py`. "
-       "Same model (`full`), same loop (<=40 epochs, patience 8, selection by validation macro-F1), "
-       "same validation and test sets. Only the **training data** changes:\n\n"
+    md("# E10: oversampling ablation (BoT-IoT, centralised, seeds 42-44)\n\n"
+       "Derived from `notebooks/06_experiment_runner.ipynb` (E5) by `build_tierB_notebooks.py`. "
+       "Same model (`full`), same training loop (at most 40 epochs, patience 8, selection by "
+       "validation macro-F1) and the same validation and test sets. Only the **training data** change:\n\n"
        "* **arm a**: no under-sampling, no SMOTE; class-weighted cross-entropy (w_c = N / (C n_c));\n"
        "* **arm b**: the original under-sampling, but SMOTE grows each minority class only to "
        "min(10 x its real count, the under-sampled majority).\n\n"
        "The reference is E5 `full` (seeds 42-44) on the original full-SMOTE data.\n\n"
-       "**Before this notebook:** run `B2_prepare_data.py` once (CPU runtime is enough).\n\n"
-       "**Runtime:** L4 or A100 (bf16 native) or T4 (fp32). **Estimate:** about 3-8 T4-hours for 6 runs; "
-       "the first epoch prints a `[COST]` line.\n\n" + AFTER_ROUND_1),
+       "Run `B2_prepare_data.py` first; it writes the training sets of both arms.\n\n" + AFTER_ROUND_1),
     code(s2), code(cell_src(nb, 4)), code(s6), code(cell_src(nb, 8)), code(s10), code(b2_run),
 ], 'B2_smote_ablation.ipynb')
 
@@ -241,15 +242,15 @@ s12 = edit(s12, "def train_robust(ds_name, attack_type, n_malicious, use_dp):",
            "    return {k: (global_sd[k] + s * (v - global_sd[k])) if torch.is_floating_point(v) else v.clone()\n"
            "            for k, v in sd.items()}\n\n\n"
            "def train_robust(ds_name, attack_type, n_malicious, use_dp, bound=None):\n"
-           "    \"\"\"Tier B3: bound='calibrate' -> M_t = median update norm of the round (clean\n"
+           "    \"\"\"E11: bound='calibrate' -> M_t = median update norm of the round (clean\n"
            "    control: every client honest); bound=list -> fixed per-round schedule M_t taken\n"
            "    from the clean control (the server's estimate of a normal honest update).\"\"\"\n"
-           "    assert bound == 'calibrate' or isinstance(bound, list), 'B3 always bounds'")
+           "    assert bound == 'calibrate' or isinstance(bound, list), 'E11 always bounds'")
 s12 = edit(s12, "run_tag  = f'rob_{ds_name}_{dp_tag}_{attack_type}_{n_malicious}'",
-           "run_tag  = f'rob_{ds_name}_{dp_tag}_{attack_type}_{n_malicious}_bounded'   # Tier B3")
+           "run_tag  = f'rob_{ds_name}_{dp_tag}_{attack_type}_{n_malicious}_bounded'   # E11")
 s12 = edit(s12, "        global_model.load_state_dict(\n"
                 "            {k: v.to(DEVICE) for k, v in fedavg_aggregate(global_sd, client_sds, sizes).items()})\n",
-           "        # ---- Tier B3: server-side update-norm bounding, after any attack ----\n"
+           "        # ---- E11: server-side update-norm bounding, applied after any attack ----\n"
            "        _norms = [update_norm(global_sd, sd) for sd in client_sds]\n"
            "        _M = float(np.median(_norms)) if bound == 'calibrate' else float(bound[rnd - 1])\n"
            "        client_sds = [bound_update(global_sd, sd, _M) for sd in client_sds]\n"
@@ -263,9 +264,9 @@ s12 = edit(s12, "        global_model.load_state_dict(\n"
            "            {k: v.to(DEVICE) for k, v in fedavg_aggregate(global_sd, client_sds, sizes).items()})\n")
 s12 = edit(s12, "    with open(f'{OUT}/{run_tag}_metrics.json', 'w') as f:\n        json.dump(metrics, f, indent=2)\n",
            "    with open(f'{OUT}/{run_tag}_metrics.json', 'w') as f:\n        json.dump(metrics, f, indent=2)\n"
-           "    with open(f'{CKPT}/{run_tag}_history.json', 'w') as f:   # Tier B3: keeps M_t and norms\n"
+           "    with open(f'{CKPT}/{run_tag}_history.json', 'w') as f:   # E11: keeps M_t and the update norms\n"
            "        json.dump(history, f, indent=2)\n")
-b3_run = '''# ---- Tier B3 runs: BoT-IoT, DP off, seed 42 (as E7) ----------------------------
+b3_run = '''# ---- E11 runs: BoT-IoT, DP off, seed 42 (as E7) --------------------------------
 # 1) clean control under the defence; it also calibrates M_t (median honest norm per round)
 # 2) one boosting client (x GRAD_SCALE, 20% of clients) under the same M_t schedule
 _ctl = 'rob_botiot_dpoff_none_0_bounded'
@@ -281,18 +282,18 @@ _atk = 'rob_botiot_dpoff_grad_scale_1_bounded'
 if not os.path.exists(f'{OUT}/{_atk}_metrics.json'):
     train_robust('botiot', 'grad_scale', 1, False, bound=SCHEDULE)
 
-# Side by side with the submitted, unbounded E7 runs
+# Side by side with the original, unbounded E7 runs
 for _new, _old in [(_ctl, 'rob_botiot_dpoff_none_0'), (_atk, 'rob_botiot_dpoff_grad_scale_1')]:
     _n = json.load(open(f'{OUT}/{_new}_metrics.json'))['test']
     _o_path = f'{ROOT}/outputs/{_old}_metrics.json'
     _o = json.load(open(_o_path))['test'] if os.path.exists(_o_path) else None
     print(f'{_new:42s} Acc={_n["accuracy"]*100:6.2f}%  MacroF1={_n["macro_f1"]*100:6.2f}%'
           + (f'   | unbounded: Acc={_o["accuracy"]*100:6.2f}%  MacroF1={_o["macro_f1"]*100:6.2f}%' if _o else ''))
-print('B3 finished. Results:', OUT)
+print('E11 finished. Results:', OUT)
 '''
 write(nb, [
-    md("# Tier B3: server-side update-norm bounding against the update boost (BoT-IoT, DP off)\n\n"
-       "Copy of `05_robustness.ipynb` (experiment E7), built by `build_tierB_notebooks.py`. "
+    md("# E11: server-side update-norm bounding against update boosting (BoT-IoT, DP off)\n\n"
+       "Derived from `notebooks/05_robustness.ipynb` (E7) by `build_tierB_notebooks.py`. "
        "Same model, data, 30 rounds x 5 local epochs, batch 512, seed 42, selection by validation macro-F1. "
        "New: before FedAvg, the server scales every client update to norm <= M_t (Sun et al. 2019).\n\n"
        "* **Run 1, clean control:** no attacker; M_t = median update norm of that round. This measures "
@@ -301,7 +302,7 @@ write(nb, [
        "bounds with the schedule M_t from run 1.\n\n"
        "Why not the median of the attacked round? In E7 the attacker takes one of the two slots every "
        "round, so that median would sit halfway between the honest and the boosted update.\n\n"
-       "**Runtime:** T4 or L4. **Estimate:** about 14 T4-hours for 2 runs.\n\n" + AFTER_ROUND_1),
+       + AFTER_ROUND_1),
     code(s2), code(cell_src(nb, 6)), code(cell_src(nb, 8)), code(cell_src(nb, 10)), code(s12), code(b3_run),
 ], 'B3_update_norm_bounding.ipynb')
 
@@ -312,15 +313,15 @@ nb = load('04_dp_and_adaptive_clipping.ipynb')
 s2 = common_setup(cell_src(nb, 2))
 s10 = cell_src(nb, 10)
 s10 = edit(s10, "run_tag  = f'dp_{ds_name}_{dp_clipping}_{eps_tag}'",
-           "run_tag  = f'dpsens_{ds_name}_C{CONFIG[\"MAX_GRAD_NORM\"]}_lr{CONFIG[\"LEARNING_RATE\"]}'   # Tier B4")
+           "run_tag  = f'dpsens_{ds_name}_C{CONFIG[\"MAX_GRAD_NORM\"]}_lr{CONFIG[\"LEARNING_RATE\"]}'   # E12")
 s10 = edit(s10, "          f'effective per-example noise σC/B={eff_noise:.3e}')\n",
            "          f'effective per-example noise σC/B={eff_noise:.3e}')\n"
            "    if rep_size == 211090 and total_steps == 8260 and abs(noise_mult - 0.8398) > 5e-3:\n"
-           "        print(f'[WARN] noise_mult {noise_mult:.4f} differs from the 0.8398 computed on 12 Dec '\n"
-           "              f'(Opacus {opacus.__version__}); tell Claude before continuing.')\n")
+           "        print(f'[WARN] noise_mult {noise_mult:.4f} differs from the expected 0.8398 '\n"
+           "              f'(Opacus {opacus.__version__}); check the Opacus version before continuing.')\n")
 s10 = edit(s10, "    global_accountant = RDPAccountant()\n",
-           "    # Tier B4 fix (code_audit.md §2c): ONE accountant PER CLIENT, as in NB 05.\n"
-           "    # epsilon = the worst client's spend; a shared accountant over-counts.\n"
+           "    # One RDP accountant per client, as in NB 05; epsilon is the worst client's spend\n"
+           "    # (the single shared accountant of NB 04 over-counts).\n"
            "    accnts = {c: RDPAccountant() for c in range(n_clients)}\n\n"
            "    def _worst_eps():\n"
            "        spent = [a.get_epsilon(delta=CONFIG['DELTA']) for a in accnts.values() if a.history]\n"
@@ -333,7 +334,7 @@ s10 = edit(s10, "        for step_info in ckpt.get('accountant_steps', []):\n"
            "            _e = dict(_e)\n"
            "            accountant_add(accnts[_e.pop('client')], **_e)\n")
 s10 = edit(s10, "    accountant_steps_log = []  # for checkpoint replay\n",
-           "    # Tier B4 fix (code_audit.md §2d): keep the steps replayed on resume.\n"
+           "    # Keep the steps replayed on resume, so epsilon never drops after a restart.\n"
            "    accountant_steps_log = _acc_log_resumed\n")
 s10 = edit(s10, "            accountant_add(global_accountant, **step_info)\n"
                 "            accountant_steps_log.append(step_info)\n",
@@ -346,7 +347,7 @@ s10 = edit(s10, "        'actual_epsilon': cumulative_eps,\n",
            "        'clip_norm':      CONFIG['MAX_GRAD_NORM'],\n"
            "        'learning_rate':  CONFIG['LEARNING_RATE'],\n"
            "        'local_epochs':   CONFIG['LOCAL_EPOCHS'],\n")
-b4_run = '''# ---- Tier B4 runs: BoT-IoT, flat clipping, target eps = 2, short schedule -------
+b4_run = '''# ---- E12 runs: BoT-IoT, flat clipping, target eps = 2, short schedule -----------
 # R = 10 rounds x E = 2 local epochs, B = 512 -> T = 8,260 steps for the smallest
 # client; sigma is recalibrated by get_noise_multiplier (expected 0.8398).
 from sklearn.metrics import classification_report
@@ -364,26 +365,26 @@ for _C, _lr in B4_RUNS:
         print('[SKIP] already finished:', _tag)
         continue
     torch.manual_seed(SEED); np.random.seed(SEED)
-    print(f'\\n{"#" * 65}\\n# B4  {_tag}\\n{"#" * 65}')
+    print(f'\\n{"#" * 65}\\n# E12 {_tag}\\n{"#" * 65}')
     _r = train_dp_federated('botiot', target_epsilon=2.0, dp_clipping='flat')
     # _r = (model, history, metrics, meta, X_val, y_val, X_test, y_test, y_pred_test)
     print(classification_report(_r[7], _r[8], target_names=_r[3]['class_names'],
                                 digits=4, zero_division=0))
-    print(f'[B4] {_tag}: eps (worst client) = {_r[2]["actual_epsilon"]:.4f}  (target 2.0)')
+    print(f'[E12] {_tag}: eps (worst client) = {_r[2]["actual_epsilon"]:.4f}  (target 2.0)')
     del _r; gc.collect()
     if DEVICE.type == 'cuda':
         torch.cuda.empty_cache()
-print('B4 finished. Results:', OUT)
+print('E12 finished. Results:', OUT)
 '''
 write(nb, [
-    md("# Tier B4: DP clipping-norm and learning-rate sensitivity (BoT-IoT, flat clipping, target ε = 2)\n\n"
-       "Copy of `04_dp_and_adaptive_clipping.ipynb` (experiment E3), built by `build_tierB_notebooks.py`. "
-       "Same model, data, batch 512, flat clipping, selection by validation loss, on a shorter schedule "
-       "(10 rounds x 2 local epochs). Five runs: C in {0.5, 1, 2} at lr = 1e-3, and lr in {5e-4, 2e-3} at C = 1.\n\n"
-       "**Privacy accounting is fixed here** (code_audit.md §2c-2d): one RDP accountant per client "
-       "(as in NB 05), and the steps replayed on resume are kept. Reported ε = the worst client's spend.\n\n"
-       "**Runtime:** T4 or L4 (DP training is fp32; an A100 gains little). "
-       "**Estimate:** about 22 T4-hours for 5 runs.\n\n" + AFTER_ROUND_1),
+    md("# E12: sensitivity of DP-FedAvg to the clipping norm and the learning rate (BoT-IoT, flat clipping, target ε = 2)\n\n"
+       "Derived from `notebooks/04_dp_and_adaptive_clipping.ipynb` (E3) by `build_tierB_notebooks.py`. "
+       "Same model, data, batch size 512, flat clipping and selection by validation loss, on a shorter "
+       "schedule (10 rounds x 2 local epochs). Five runs: C in {0.5, 1, 2} at lr = 1e-3, and lr in "
+       "{5e-4, 2e-3} at C = 1.\n\n"
+       "**Privacy accounting:** one RDP accountant per client (as in NB 05), and the steps replayed "
+       "after a resume are kept, so the reported ε is the worst client's spend. NB 04 used a single "
+       "shared accountant (see the README).\n\n" + AFTER_ROUND_1),
     code(s2), code(cell_src(nb, 4)), code(cell_src(nb, 6)), code(cell_src(nb, 8)), code(s10), code(b4_run),
 ], 'B4_dp_sensitivity.ipynb')
 print('all four notebooks built')

@@ -1,5 +1,9 @@
-"""Recompute every epsilon in the paper with Opacus 1.6.0 (the version the runs used).
-Pure accounting: no data, no model, no GPU."""
+"""Recompute every epsilon in the paper with Opacus 1.6.0 (the version used for training).
+Pure accounting: no data, no model, no GPU. The output is in recompute_epsilon_output.txt.
+
+Usage:  python recompute_epsilon.py <site_dir>
+        <site_dir> is searched first for Opacus, e.g. after pip install --target <site_dir> opacus==1.6.0
+"""
 import sys, math, numpy as np
 sys.path.insert(0, sys.argv[1])
 from opacus.accountants import RDPAccountant
@@ -21,6 +25,8 @@ def acct(sigma, entries, delta):
     a.history = [(sigma, sr, n) for sr, n in entries]   # same (nm, sr, count) form step() coalesces into
     return a.get_epsilon(delta=delta)
 
+# Case labels follow the numbering of the original notebooks: "E5/E6 sweep" is the DP sweep and
+# adaptive clipping of the article (E3, E4); "E7/E8 robustness" are E7 and E8 of the article.
 print('\n== 1. Calibration (smallest client in every round) ==')
 cases = [('E5/E6 sweep BoT-IoT', 'botiot', 30, 5, [0.5, 1, 2, 5, 10]),
          ('E5/E6 sweep N-BaIoT', 'nbaiot', 30, 5, [0.5, 1, 2, 5, 10]),
